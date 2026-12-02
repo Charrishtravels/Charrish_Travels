@@ -161,19 +161,19 @@ const enquireMessage = "Hi, I'm interested in the " + title + ' package.';
 const enquireHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(enquireMessage)}`;
 ---
 
-<Layout title={title} description={summary}>
+<Layout title={title} description={summary} image={heroImage}>
   <section data-print-hero class="relative isolate flex min-h-[26rem] items-end overflow-hidden sm:min-h-[32rem]">
     <img src={heroImage} alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" />
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-page via-page/75 via-45% to-transparent"></div>
     <div class="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6 sm:pb-24" data-reveal="up">
-      <p class="flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">
+      <p class="flex items-center gap-2 text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">
         <svg viewBox="0 0 20 20" class="h-3.5 w-3.5 text-temple-gold" aria-hidden="true"><path d={STAR_PATH} fill="currentColor" /></svg>
         {location}
       </p>
       {/* Unconstrained from lg up so a long title and its summary each sit on a
           single line; they still wrap on narrower screens. */}
       <h1 class="font-brand mt-3 max-w-3xl text-4xl leading-tight text-earth sm:text-5xl lg:max-w-none xl:text-6xl">{title}</h1>
-      <p class="mt-4 max-w-2xl text-xs leading-relaxed text-ink-muted sm:text-sm lg:max-w-none">{summary}</p>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted lg:max-w-none">{summary}</p>
     </div>
   </section>
 
@@ -183,7 +183,7 @@ const enquireHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(en
     <dl class="flex flex-wrap gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-lg">
       {quickFacts.map((fact) => (
         <div class="min-w-[9rem] flex-1 basis-[9rem] bg-card px-5 py-4">
-          <dt class="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.18em] text-maroon uppercase">
+          <dt class="flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.18em] text-maroon uppercase">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true" set:html={fact.icon} />
             {fact.label}
           </dt>
@@ -200,7 +200,7 @@ const enquireHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(en
           <svg viewBox="0 0 20 20" class="h-5 w-5 shrink-0 text-saffron" aria-hidden="true"><path d={STAR_PATH} fill="currentColor" /></svg>
           Overview
         </h2>
-        <div class="mt-4 space-y-3 text-xs leading-relaxed text-ink-muted sm:text-sm">
+        <div class="mt-4 space-y-3 text-sm leading-relaxed text-ink-muted">
           <Content />
         </div>
       </section>
@@ -213,12 +213,12 @@ const enquireHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(en
           </h2>
           <ul class="mt-5 grid gap-x-8 gap-y-3.5 sm:grid-cols-2">
             {highlightItems.map((h) => (
-              <li class="flex items-start gap-2.5 text-xs text-ink sm:text-sm">
+              <li class="flex items-start gap-2.5 text-sm text-ink">
                 <svg viewBox="0 0 20 20" class="mt-1 h-3 w-3 shrink-0 text-temple-gold" aria-hidden="true"><path d={STAR_PATH} fill="currentColor" /></svg>
                 <span>
                   {h.main}
                   {h.mustVisit && (
-                    <span class="ml-1.5 inline-block rounded-full bg-maroon px-2 py-0.5 align-middle text-[9px] font-semibold tracking-wider text-on-dark uppercase">
+                    <span class="ml-1.5 inline-block rounded-full bg-maroon px-2 py-0.5 align-middle text-[12px] font-semibold tracking-[0.14em] text-on-dark uppercase">
                       Must visit
                     </span>
                   )}
@@ -232,12 +232,12 @@ const enquireHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(en
 
       {specialExperience && (
         <section class="rounded-2xl bg-sand p-6 sm:p-8" data-reveal="up">
-          <p class="flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">
+          <p class="flex items-center gap-2 text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">
             <svg viewBox="0 0 20 20" class="h-3.5 w-3.5" aria-hidden="true"><path d={STAR_PATH} fill="currentColor" /></svg>
             Special experience
           </p>
           <h2 class="font-brand mt-3 text-2xl text-earth sm:text-3xl">{specialExperience.title}</h2>
-          <p class="mt-3 text-xs leading-relaxed text-ink-muted sm:text-sm">{specialExperience.body}</p>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted">{specialExperience.body}</p>
         </section>
       )}
 
@@ -257,21 +257,21 @@ const enquireHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(en
                 <details class="itinerary-day group rounded-2xl border border-line bg-card/60 transition-colors open:border-saffron/40 open:bg-card" open={i === 0}>
                   <summary class="flex cursor-pointer list-none items-start justify-between gap-4 p-4 sm:p-5">
                     <span>
-                      {day.date && <span class="block text-[10px] font-semibold tracking-[0.18em] text-maroon uppercase">{day.date}</span>}
+                      {day.date && <span class="block text-[12px] font-semibold tracking-[0.18em] text-maroon uppercase">{day.date}</span>}
                       <span class="font-brand mt-1 block text-lg leading-snug text-earth sm:text-xl">{day.title}</span>
                     </span>
                     <span data-print-hide class="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-saffron/50 text-saffron transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
                   </summary>
 
-                  <div class="space-y-2 border-t border-line px-4 pt-4 pb-5 text-xs leading-relaxed text-ink-muted sm:px-5 sm:text-sm">
+                  <div class="space-y-2 border-t border-line px-4 pt-4 pb-5 text-sm leading-relaxed text-ink-muted sm:px-5">
                     {day.blocks.map((block) =>
                       block.type === 'label' ? (
-                        <p class="pt-2 text-[10px] font-semibold tracking-[0.18em] text-maroon uppercase first:pt-0">{block.text}</p>
+                        <p class="pt-2 text-[12px] font-semibold tracking-[0.18em] text-maroon uppercase first:pt-0">{block.text}</p>
                       ) : block.type === 'temple' ? (
                         <p class="flex items-start gap-2.5 rounded-xl bg-sand px-3.5 py-2.5 text-earth">
                           <svg viewBox="0 0 20 20" class="mt-1 h-3.5 w-3.5 shrink-0 text-temple-gold" aria-hidden="true"><path d={STAR_PATH} fill="currentColor" /></svg>
                           <span>
-                            <span class="block text-[10px] font-semibold tracking-[0.18em] text-saffron-deep uppercase">{block.label}</span>
+                            <span class="block text-[12px] font-semibold tracking-[0.18em] text-saffron-deep uppercase">{block.label}</span>
                             {block.name}
                           </span>
                         </p>
@@ -314,7 +314,7 @@ const enquireHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(en
           <h2 class="font-brand text-2xl text-earth">Important notes</h2>
           <ul class="mt-4 grid gap-2.5">
             {importantNotes.map((note: string) => (
-              <li class="flex items-start gap-2.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
+              <li class="flex items-start gap-2.5 text-sm leading-relaxed text-ink-muted">
                 <span class="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-temple-gold"></span>
                 {note}
               </li>
@@ -337,7 +337,7 @@ const enquireHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(en
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true" set:html={a.icon} />
                 </span>
                 <div>
-                  <dt class="text-[10px] font-semibold tracking-[0.18em] text-maroon uppercase">{a.label}</dt>
+                  <dt class="text-[12px] font-semibold tracking-[0.18em] text-maroon uppercase">{a.label}</dt>
                   <dd class="mt-0.5 text-xs leading-relaxed text-ink">{a.value}</dd>
                 </div>
               </div>
@@ -348,7 +348,7 @@ const enquireHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(en
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true" set:html={ICONS.meal} />
                 </span>
                 <div>
-                  <dt class="text-[10px] font-semibold tracking-[0.18em] text-maroon uppercase">Meals</dt>
+                  <dt class="text-[12px] font-semibold tracking-[0.18em] text-maroon uppercase">Meals</dt>
                   <dd class="mt-1 space-y-1.5 text-xs leading-relaxed text-ink">
                     {meals.map((m) => (
                       <p><span class="font-semibold">{m.label}:</span> {m.value}</p>
@@ -365,7 +365,7 @@ const enquireHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(en
         <section class="rounded-2xl border border-line bg-card p-6" data-reveal="up">
           <div class="flex items-center justify-between gap-3">
             <h2 class="font-brand text-xl text-earth">Darshan assistance</h2>
-            <span class="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold tracking-wider text-maroon uppercase">Optional</span>
+            <span class="rounded-full border border-line px-2 py-0.5 text-[12px] font-semibold tracking-[0.14em] text-maroon uppercase">Optional</span>
           </div>
           {assistance.places.length > 0 && (
             <ul class="mt-4 space-y-2.5">
@@ -377,12 +377,12 @@ const enquireHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(en
               ))}
             </ul>
           )}
-          {assistance.note && <p class="mt-4 border-t border-line pt-3 text-[11px] text-ink-muted">{assistance.note}</p>}
+          {assistance.note && <p class="mt-4 border-t border-line pt-3 text-[13px] text-ink-muted">{assistance.note}</p>}
         </section>
       )}
 
       <section class="rounded-2xl bg-card border border-line p-6 text-earth shadow-lg lg:sticky lg:top-20" data-reveal="up">
-        <p class="text-[10px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">{priceLabel ? 'From' : 'Pricing'}</p>
+        <p class="text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">{priceLabel ? 'From' : 'Pricing'}</p>
         {priceLabel ? (
           <p class="font-brand mt-1 text-3xl text-earth">{priceLabel}<span class="ml-1 font-sans text-xs text-ink-muted/70">/ person</span></p>
         ) : (
@@ -390,7 +390,7 @@ const enquireHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(en
         )}
         <p class="mt-2 text-xs text-ink-muted">{duration}{departureDates && ` · ${departureDates}`}</p>
         <p class="mt-4 border-t border-line pt-4 text-xs leading-relaxed text-ink-muted">
-          Every package can be customized — dates, pace, group size or add-ons.
+          Every package can be customised — dates, pace, group size or add-ons.
         </p>
         <a
           href={enquireHref}

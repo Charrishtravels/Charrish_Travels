@@ -1,15 +1,15 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { getImage } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import HeroCarousel from '../components/HeroCarousel.astro';
-import Transportation from '../components/Transportation.astro';
-import GuidedTours from '../components/GuidedTours.astro';
-import VisaAssistance from '../components/VisaAssistance.astro';
-import FlightTicketing from '../components/FlightTicketing.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import ContactButtons from '../components/ContactButtons.astro';
 import RouteWatermark from '../components/RouteWatermark.astro';
 import PackageCarousel from '../components/PackageCarousel.astro';
 import { SITE } from '../consts';
+import { states, unionTerritories, regionBySlug, regionHref } from '../data/india';
+import { countries, countryHref } from '../data/world';
 import southIndianTempleTank from '../assets/hero/south-indian-temple-tank.jpg';
 import watArunBangkok from '../assets/hero/wat-arun-bangkok.jpg';
 import hawaMahalJaipur from '../assets/hero/hawa-mahal-jaipur.jpg';
@@ -20,8 +20,6 @@ import himalayanSnowPass from '../assets/hero/himalayan-snow-pass.jpg';
 import rockCutTempleHall from '../assets/hero/rock-cut-temple-hall.jpg';
 import statsBackground from '../assets/stats-varanasi.jpg';
 
-const statsBackgroundOptimized = await getImage({ src: statsBackground, width: 1600, format: 'webp' });
-
 const destinations = await getCollection('destinations');
 const featured = destinations.filter((d) => d.data.featured);
 
@@ -31,6 +29,50 @@ const testimonialCards = await Promise.all(
   shuffledTestimonials.map(async (t) => ({ t, Content: (await render(t)).Content }))
 );
 
+const whatsappHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi Charrish Travels, I'd like to plan a trip.")}`;
+const telHref = `tel:${SITE.phone.replace(/\s/g, '')}`;
+
+// Popular picks shown as chips on the two destination cards. A label overrides
+// the data's name where the place is better known by a city or short name.
+const pick = <T extends { slug: string; name: string }>(find: (slug: string) => T | undefined, href: (slug: string) => string) =>
+  ([slug, label]: [string, string?]) => {
+    const place = find(slug);
+    if (!place) throw new Error(`Popular pick "${slug}" not found in the destination data`);
+    return { label: label ?? place.name, href: href(slug) };
+  };
+
+const INDIA_PICKS = (
+  [['kerala'], ['rajasthan'], ['jammu-and-kashmir', 'Kashmir'], ['goa'], ['himachal-pradesh'], ['ladakh']] as [string, string?][]
+).map(pick(regionBySlug, regionHref));
+
+const WORLD_PICKS = (
+  [['uae', 'Dubai'], ['bhutan'], ['switzerland'], ['thailand'], ['maldives'], ['singapore']] as [string, string?][]
+).map(pick((slug) => countries.find((c) => c.slug === slug), countryHref));
+
+const DESTINATION_CARDS = [
+  {
+    eyebrow: 'India',
+    title: `${states.length + unionTerritories.length} states & territories`,
+    href: '/tours/domestic',
+    photo: regionBySlug('kerala')!.photo,
+    photoAlt: regionBySlug('kerala')!.photoAlt,
+    picks: INDIA_PICKS,
+  },
+  {
+    eyebrow: 'International',
+    title: `${countries.length} countries`,
+    href: '/tours/international',
+    photo: countries.find((c) => c.slug === 'switzerland')!.photo,
+    photoAlt: countries.find((c) => c.slug === 'switzerland')!.photoAlt,
+    picks: WORLD_PICKS,
+  },
+];
+
+const HERO_SERVICES = ['Customised Tours', 'Guided Tours', 'Visa', 'Flights'];
+
+const statsBackgroundOptimized = await getImage({ src: statsBackground, width: 1600, format: 'webp' });
+
+// TODO: swap in the real numbers once they're confirmed.
 const STATS = [
   {
     target: 200,
@@ -61,9 +103,14 @@ const STATS = [
     icon: '<path d="M12 3.8l1.9 4.5 4.9.5-3.7 3.3 1.1 4.8L12 14.4l-4.2 2.5 1.1-4.8-3.7-3.3 4.9-.5L12 3.8z" fill="currentColor" stroke="none" /><path d="M4.3 4.3l1 1M19.7 4.3l-1 1M3.3 12h1.4M20.7 12h-1.4M5.8 19l1-1M18.2 18l1 1" />',
   },
 ];
+
+const primaryButton =
+  'inline-flex items-center justify-center gap-2 rounded-full bg-saffron px-6 py-3 text-xs font-semibold text-on-saffron shadow-lg transition-all duration-200 hover:scale-105 hover:bg-saffron-deep active:scale-95';
+const secondaryButton =
+  'inline-flex items-center justify-center gap-2 rounded-full border border-on-dark/70 bg-earth-deep/30 px-6 py-3 text-xs font-semibold text-on-dark backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:bg-earth-deep/50 active:scale-95';
 ---
 
-<Layout title="Home" description="Customized tours, planned around you." transparentNav>
+<Layout title="Home" description="Customised tours across India and 74 countries, planned around you." transparentNav>
   <HeroCarousel
     slides={[
       { src: southIndianTempleTank, alt: 'South Indian temple tank and gopuram at dusk' },
@@ -77,89 +124,88 @@ const STATS = [
     ]}
   >
     <div class="flex items-center justify-center gap-2 sm:gap-3">
-      <span class="hidden h-px w-10 bg-temple-gold/60 sm:block"></span>
-      <p class="font-brand text-[11px] tracking-[0.25em] text-earth uppercase sm:text-sm sm:tracking-[0.35em]">{SITE.name}</p>
-      <span class="hidden h-px w-10 bg-temple-gold/60 sm:block"></span>
+      <span class="hidden h-px w-10 bg-temple-gold/80 sm:block"></span>
+      <p class="font-brand text-[12px] tracking-[0.25em] text-on-dark-muted uppercase sm:text-sm sm:tracking-[0.35em]">{SITE.name}</p>
+      <span class="hidden h-px w-10 bg-temple-gold/80 sm:block"></span>
     </div>
 
-    <h1 class="font-brand mt-3 text-[2rem] leading-[1.15] text-earth sm:mt-5 sm:text-6xl lg:text-7xl">
+    <h1 class="font-brand mt-3 text-[2rem] leading-[1.15] text-on-dark sm:mt-5 sm:text-6xl lg:text-7xl">
       Travel, Planned Around You.
     </h1>
 
-    <p class="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-[11px] font-semibold tracking-[0.1em] text-earth uppercase sm:mt-5 sm:gap-x-3 sm:text-sm sm:tracking-[0.15em]">
-      <span class="whitespace-nowrap">Customized Tours <span class="text-ink-muted/70" aria-hidden="true">|</span></span>
-      <span class="whitespace-nowrap">Guided Tours <span class="text-ink-muted/70" aria-hidden="true">|</span></span>
-      <span class="whitespace-nowrap">Visa Assistance <span class="text-ink-muted/70" aria-hidden="true">|</span></span>
-      <span class="whitespace-nowrap">Flight Ticketing</span>
+    <p class="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[12px] font-semibold tracking-[0.1em] text-on-dark uppercase sm:mt-5 sm:gap-x-3 sm:text-sm sm:tracking-[0.15em]">
+      {HERO_SERVICES.map((label, i) => (
+        <>
+          {i > 0 && <span class="text-temple-gold" aria-hidden="true">·</span>}
+          <span class="whitespace-nowrap">{label}</span>
+        </>
+      ))}
     </p>
 
-    <a
-      href="/about"
-      class="mt-6 inline-block rounded-full bg-saffron px-7 py-3 text-xs font-semibold tracking-wide text-on-saffron shadow-lg transition-all duration-200 hover:scale-105 hover:bg-saffron-deep active:scale-95 sm:mt-8"
-    >
-      Begin your journey
-    </a>
+    <div class="mt-6 flex w-full max-w-sm items-center justify-center gap-3 sm:mt-8 sm:max-w-none">
+      <a href="#destinations" class:list={[primaryButton, 'flex-1 sm:flex-none']}>Explore destinations</a>
+      <a href={telHref} class:list={[secondaryButton, 'flex-1 sm:hidden']}>Call us</a>
+      <a href={whatsappHref} target="_blank" rel="noopener" class:list={[secondaryButton, 'hidden sm:inline-flex']}>Chat on WhatsApp</a>
+    </div>
   </HeroCarousel>
 
-  <section class="relative overflow-hidden bg-sand px-4 py-16 sm:px-6 sm:py-20">
-    <RouteWatermark />
-    <div class="relative mx-auto max-w-2xl text-center" data-reveal="up">
-      <h2 class="font-brand text-4xl leading-tight text-earth">
-        We believe every traveller is different — and your journey should be too.
-      </h2>
-      <p class="mt-5 text-xs text-ink-muted sm:text-sm">
-        <span class="text-earth underline decoration-temple-gold decoration-1 underline-offset-4">
-          Customization isn't a feature — it's our main service.
-        </span>{' '}
-        Rather than fitting you into a fixed package, we build your itinerary around how you want
-        to travel.
-      </p>
-      <p class="mt-3 text-xs text-ink-muted sm:text-sm">
-        That means a family holiday paced for every generation, a honeymoon built around quiet,
-        shared moments, a group trip that stays coordinated without losing anyone's individual
-        experience, and senior-friendly journeys that favour comfort at every step.
-      </p>
-      <p class="mt-3 text-xs text-ink-muted sm:text-sm">
-        Behind it all: strong destination-wise transportation arrangements, trusted local
-        partners, and years of experience — so the logistics stay invisible, and the journey
-        feels effortless.
-      </p>
-      <p class="mt-3 text-xs text-ink-muted sm:text-sm">
-        Family holiday, pilgrimage, group trip, or international getaway — we work closely with
-        you to shape something entirely your own.
-      </p>
+  {/* Where we take you */}
+  <section id="destinations" class="mx-auto max-w-5xl scroll-mt-12 px-4 py-14 sm:px-6 sm:py-20">
+    <h2 class="font-brand text-3xl text-earth sm:text-4xl" data-reveal="up">Where we take you</h2>
+    <p class="mt-2 text-sm text-ink-muted" data-reveal="up">
+      Across India and around the world, every trip planned to your dates and your pace.
+    </p>
 
-      <p class="font-brand mt-5 text-lg text-earth">Your journey begins with a conversation.</p>
-
-      <a
-        href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi Charrish Travels, I'd like to plan a trip.")}`}
-        target="_blank"
-        rel="noopener"
-        class="mt-4 inline-block rounded-full bg-saffron px-6 py-3 text-xs font-semibold text-on-saffron transition-all duration-200 hover:scale-105 hover:bg-saffron-deep active:scale-95"
-      >
-        Start a Conversation
-      </a>
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-    <div class="grid gap-6">
-      <Transportation />
-      <VisaAssistance />
-      <FlightTicketing />
-      <GuidedTours />
+    <div class="mt-8 grid gap-5 sm:grid-cols-2">
+      {DESTINATION_CARDS.map((card, i) => (
+        <div class="overflow-hidden rounded-2xl border border-line bg-card shadow-sm" data-reveal="up" style={`--reveal-delay: ${i * 120}ms`}>
+          <a href={card.href} class="group relative block aspect-[16/10] overflow-hidden">
+            <Image
+              src={card.photo}
+              alt={card.photoAlt}
+              widths={[480, 800, 1100]}
+              sizes="(min-width: 640px) 50vw, 100vw"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-earth-deep/85 via-earth-deep/30 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-5 text-on-dark">
+              <p class="text-[12px] font-semibold tracking-[0.2em] text-on-dark-muted uppercase">{card.eyebrow}</p>
+              <p class="font-brand mt-1 flex items-center gap-2 text-2xl sm:text-3xl">
+                {card.title}
+                <span class="text-temple-gold transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+              </p>
+            </div>
+          </a>
+          <div class="p-5">
+            <p class="text-[12px] font-semibold tracking-[0.2em] text-maroon uppercase">Popular picks</p>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {card.picks.map((p) => (
+                <li>
+                  <a
+                    href={p.href}
+                    class="inline-flex items-center gap-2 rounded-full border border-line bg-page px-3 py-1.5 text-xs text-ink transition-colors hover:border-temple-gold hover:text-saffron-deep"
+                  >
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-temple-gold"></span>
+                    {p.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={card.href} class="inline-flex items-center px-2 py-1.5 text-xs font-semibold text-saffron-deep hover:underline">
+                  See all →
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 
   {featured.length > 0 && (
-  <section class="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+  <section class="mx-auto max-w-5xl px-4 pb-14 sm:px-6 sm:pb-20">
     <div class="mb-2 flex flex-wrap items-center justify-between gap-4" data-reveal="up">
-      <h2 class="font-brand flex items-center gap-3 text-4xl text-earth">
-        <svg viewBox="0 0 20 20" class="h-6 w-6 shrink-0 text-saffron" aria-hidden="true">
-          <path d="M10 0 L10.77 8.15 L14.24 5.76 L11.85 9.23 L20 10 L11.85 10.77 L14.24 14.24 L10.77 11.85 L10 20 L9.23 11.85 L5.76 14.24 L8.15 10.77 L0 10 L8.15 9.23 L5.76 5.76 L9.23 8.15 Z" fill="currentColor" />
-        </svg>
-        Featured tours
-      </h2>
+      <h2 class="font-brand text-3xl text-earth sm:text-4xl">Featured tours</h2>
       <a
         href="/tours/domestic"
         class="hidden w-fit shrink-0 items-center gap-2 rounded-full bg-saffron px-6 py-3 text-xs font-semibold text-on-saffron transition-all duration-200 hover:scale-105 hover:bg-saffron-deep active:scale-95 sm:inline-flex"
@@ -171,18 +217,40 @@ const STATS = [
     <div data-reveal="up" style="--reveal-delay: 120ms">
       <PackageCarousel destinations={featured} />
     </div>
-    <div class="mt-6 flex justify-center sm:hidden">
-      <a
-        href="/tours/domestic"
-        class="inline-flex w-fit items-center gap-2 rounded-full bg-saffron px-6 py-3 text-xs font-semibold text-on-saffron transition-all duration-200 hover:scale-105 hover:bg-saffron-deep active:scale-95"
-      >
-        View more
-        <span class="text-on-saffron/70" aria-hidden="true">→</span>
-      </a>
-    </div>
   </section>
   )}
 
+  {/* Why it's custom */}
+  <section id="customised" class="relative scroll-mt-12 overflow-hidden bg-sand px-4 py-14 sm:px-6 sm:py-20">
+    <RouteWatermark />
+    <div class="relative mx-auto max-w-2xl text-center" data-reveal="up">
+      <img src={SITE.logo} alt="" width="56" height="56" class="mx-auto h-14 w-14" loading="lazy" />
+      <h2 class="font-brand mt-4 text-3xl leading-tight text-earth sm:text-4xl">
+        Every traveller is different — your journey should be too.
+      </h2>
+      <p class="mt-5 text-sm text-ink-muted">
+        <span class="text-earth underline decoration-temple-gold decoration-1 underline-offset-4">
+          Customisation isn't a feature — it's our main service.
+        </span>{' '}
+        Instead of fitting you into a fixed package, we build the itinerary around how you want to travel.
+      </p>
+      <p class="mt-3 text-sm text-ink-muted">
+        A family holiday paced for every generation, a quiet honeymoon, a group trip that stays
+        coordinated, or a senior-friendly journey that favours comfort at every step.
+      </p>
+    </div>
+  </section>
+
+  {/* What we handle */}
+  <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+    <h2 class="font-brand text-3xl text-earth sm:text-4xl" data-reveal="up">What we handle</h2>
+    <p class="mt-2 mb-8 text-sm text-ink-muted" data-reveal="up">
+      The logistics stay invisible, so the journey feels effortless.
+    </p>
+    <ServiceCards />
+  </section>
+
+  {/* Stats, over a fixed photo that the page scrolls past */}
   <section id="stats-section" class="relative overflow-hidden py-16">
     <div
       class="absolute inset-0 -z-10 bg-cover bg-fixed"
@@ -231,44 +299,55 @@ const STATS = [
           >
             {stat.decimals ? (0).toFixed(stat.decimals) : '0'}{stat.suffix}
           </p>
-          <p class="mt-0.5 text-[11px] font-semibold text-earth sm:text-xs">{stat.label}</p>
+          <p class="mt-0.5 text-[13px] font-semibold text-earth sm:text-xs">{stat.label}</p>
         </div>
       ))}
     </div>
   </section>
 
+  {/* Reviews */}
   <section class="bg-sand">
-  <div class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20">
-    <h2 class="mb-8 font-brand text-4xl text-earth" data-reveal="up">What Travellers Say</h2>
+    <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+      <h2 class="mb-6 font-brand text-3xl text-earth sm:text-4xl" data-reveal="up">What travellers say</h2>
 
-    <div class="grid gap-5 sm:grid-cols-3">
-      {testimonialCards.map(({ t, Content }, i) => (
-        <blockquote
-          class="rounded-xl border border-line bg-card p-5 shadow-review"
-          data-reveal="up"
-          style={`--reveal-delay: ${120 + i * 130}ms`}
-        >
-          <div class="text-temple-gold" aria-hidden="true">{'★'.repeat(t.data.rating)}{'☆'.repeat(5 - t.data.rating)}</div>
-          <div class="mt-2 text-xs leading-relaxed text-ink-muted italic">
-            <Content />
-          </div>
-          <footer class="mt-4 text-xs font-semibold text-earth">
-            {t.data.name}
-            {t.data.occupation && <span class="font-normal text-ink-muted"> · {t.data.occupation}</span>}
-          </footer>
-        </blockquote>
-      ))}
-    </div>
+      <div class="grid gap-5 sm:grid-cols-3">
+        {testimonialCards.map(({ t, Content }, i) => (
+          <blockquote
+            class="rounded-xl border border-line bg-card p-5 shadow-review"
+            data-reveal="up"
+            style={`--reveal-delay: ${120 + i * 130}ms`}
+          >
+            <div class="text-temple-gold" aria-hidden="true">{'★'.repeat(t.data.rating)}{'☆'.repeat(5 - t.data.rating)}</div>
+            <div class="mt-2 text-sm leading-relaxed text-ink-muted italic">
+              <Content />
+            </div>
+            <footer class="mt-4 text-xs font-semibold text-earth">
+              {t.data.name}
+              {t.data.occupation && <span class="font-normal text-ink-muted"> · {t.data.occupation}</span>}
+            </footer>
+          </blockquote>
+        ))}
+      </div>
 
-    <div class="mt-8 flex justify-center">
-      <a
-        href="/testimonials#review-form"
-        class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-saffron px-6 py-3 text-xs font-semibold text-on-saffron transition-all duration-200 hover:scale-105 hover:bg-saffron-deep active:scale-95"
-      >
-        Leave a Review
-      </a>
+      <div class="mt-8 flex justify-center">
+        <a href="/testimonials#review-form" class="text-xs font-semibold text-saffron-deep underline underline-offset-4 hover:text-saffron">
+          Leave a review
+        </a>
+      </div>
     </div>
-  </div>
+  </section>
+
+  {/* Final call to action */}
+  <section class="bg-earth-deep px-4 py-16 text-center text-on-dark sm:px-6 sm:py-20">
+    <div class="mx-auto max-w-xl" data-reveal="up">
+      <h2 class="font-brand text-3xl leading-tight sm:text-4xl">Every trip starts with a conversation</h2>
+      <p class="mt-3 text-sm text-on-dark-muted">
+        Tell us where, when and who's coming. We'll shape the rest around you.
+      </p>
+      <div class="mt-7 flex justify-center [&>div]:w-full sm:[&>div]:w-auto">
+        <ContactButtons tone="dark" message="Hi Charrish Travels, I'd like to plan a trip." />
+      </div>
+    </div>
   </section>
 </Layout>
 

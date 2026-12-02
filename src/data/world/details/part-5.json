@@ -99,49 +99,60 @@
     "destinations": [
       {
         "name": "Thimphu",
-        "blurb": "A small, walkable capital with the weekend farmers' market, the Folk Heritage Museum and craft shops selling hand-woven textiles."
+        "blurb": "A small, walkable capital with the weekend farmers' market, the Folk Heritage Museum and craft shops selling hand-woven textiles.",
+        "photoArticle": "Thimphu"
       },
       {
         "name": "Dochula Pass",
-        "blurb": "A mountain pass on the Thimphu–Punakha road marked by 108 memorial chortens, with views of the eastern Himalaya on clear days."
+        "blurb": "A mountain pass on the Thimphu–Punakha road marked by 108 memorial chortens, with views of the eastern Himalaya on clear days.",
+        "photoArticle": "Dochula Pass"
       },
       {
         "name": "Punakha Suspension Bridge",
-        "blurb": "One of the longest suspension bridges in Bhutan, strung with prayer flags across the Po Chhu river."
+        "blurb": "One of the longest suspension bridges in Bhutan, strung with prayer flags across the Po Chhu river.",
+        "photoFile": "Punakha 3-74, suspension bridge.jpg"
       },
       {
         "name": "Phobjikha Valley",
-        "blurb": "A wide glacial valley in central Bhutan where black-necked cranes arrive from Tibet to spend the winter."
+        "blurb": "A wide glacial valley in central Bhutan where black-necked cranes arrive from Tibet to spend the winter.",
+        "photoArticle": "Phobjikha Valley"
       },
       {
         "name": "Chele La Pass",
-        "blurb": "The highest motorable pass in Bhutan, between Paro and Haa, with prayer flags and views towards Jomolhari."
+        "blurb": "The highest motorable pass in Bhutan, between Paro and Haa, with prayer flags and views towards Jomolhari.",
+        "photoFile": "Chele La Pass - Paro - during LGFC - Bhutan 2019 (04).jpg"
       },
       {
         "name": "Motithang Takin Preserve",
-        "blurb": "A hillside enclosure above Thimphu where visitors can see the takin, Bhutan's unusual national animal."
+        "blurb": "A hillside enclosure above Thimphu where visitors can see the takin, Bhutan's unusual national animal.",
+        "photoArticle": "Motithang Takin Preserve"
       }
     ],
     "devotional": [
       {
         "name": "Paro Taktsang",
-        "blurb": "The Tiger's Nest monastery, clinging to a cliff about 900 metres above the Paro valley, reached by a steep hike of a few hours."
+        "blurb": "The Tiger's Nest monastery, clinging to a cliff about 900 metres above the Paro valley, reached by a steep hike of a few hours.",
+        "photoArticle": "Paro Taktsang"
       },
       {
         "name": "Punakha Dzong",
-        "blurb": "A grand 17th-century fortress-monastery where the Pho Chhu and Mo Chhu rivers meet, especially pretty in spring with jacaranda in bloom."
+        "blurb": "A grand 17th-century fortress-monastery where the Pho Chhu and Mo Chhu rivers meet, especially pretty in spring with jacaranda in bloom.",
+        "photoArticle": "Punakha Dzong"
       },
       {
         "name": "Buddha Dordenma",
-        "blurb": "A giant gilded statue of the seated Buddha on a hill above Thimphu, holding thousands of smaller Buddha figures inside."
+        "blurb": "A giant gilded statue of the seated Buddha on a hill above Thimphu, holding thousands of smaller Buddha figures inside.",
+        "photoFile": "Buddha Dordenma Panoramic.jpg"
       },
       {
         "name": "Kyichu Lhakhang",
-        "blurb": "One of the oldest temples in Bhutan, near Paro, traditionally dated to the 7th century."
+        "blurb": "One of the oldest temples in Bhutan, near Paro, traditionally dated to the 7th century.",
+        "photoArticle": "Kyichu Lhakhang"
       },
       {
         "name": "Chimi Lhakhang",
-        "blurb": "A small hilltop temple near Punakha, reached by a walk through rice fields, visited by couples praying for children."
+        "blurb": "A small hilltop temple near Punakha, reached by a walk through rice fields, visited by couples praying for children.",
+        "photoArticle": "Chimi Lhakhang"
       }
     ],
     "dishes": [

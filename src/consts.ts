@@ -11,7 +11,7 @@ export const SITE = {
   facebook: 'https://facebook.com/charrishtravels',
 };
 
-/** The Tours menu, the three category listings and every tour URL are driven by this. */
+/** The Tours menu, the two category listings and every tour URL are driven by this. */
 export const TOUR_CATEGORIES = [
   {
     slug: 'domestic',

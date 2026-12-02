@@ -1,8 +1,6 @@
 // Deterministic parser for the semi-structured tour-package text format
 // (sections separated by lines containing only "---", ALL-CAPS section
-// headers, "DAY N – DATE" headers, and "•" bullet points). See
-// src/content/destinations/tamil-nadu-divine-temple-yatra.md for a package
-// built from this exact format.
+// headers, "DAY N – DATE" headers, and "•" bullet points).
 
 const LABELS = ['Vehicle', 'Group', 'Water', 'Breakfast', 'Lunch', 'Dinner'];
 const LABEL_KEY = {

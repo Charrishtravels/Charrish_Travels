@@ -220,20 +220,13 @@ const linkClass = (href: string) =>
 
 <script>
   const header = document.querySelector('header');
-  const heroPin = document.getElementById('hero-pin');
+  const hero = document.getElementById('hero');
 
-  if (header?.classList.contains('nav-transparent') && heroPin) {
-    // Switch to the solid/dark-text nav once the hero's own scroll-dim overlay has
-    // washed the photo mostly light — not only once the whole pin has scrolled past —
-    // since the background under the nav turns light well before that point.
-    const NAV_SOLID_THRESHOLD = 0.28;
-
+  if (header?.classList.contains('nav-transparent') && hero) {
+    // The hero is dark all the way down, so the white nav holds until the light
+    // page underneath reaches it.
     function updateNavScrolled() {
-      const scrollable = heroPin!.offsetHeight - window.innerHeight;
-      const rect = heroPin!.getBoundingClientRect();
-      const progress = scrollable > 0 ? Math.min(Math.max(-rect.top / scrollable, 0), 1) : 0;
-      const pastPin = rect.bottom <= header!.offsetHeight;
-      header!.classList.toggle('nav-scrolled', progress >= NAV_SOLID_THRESHOLD || pastPin);
+      header!.classList.toggle('nav-scrolled', hero!.getBoundingClientRect().bottom <= header!.offsetHeight);
     }
 
     let navTicking = false;

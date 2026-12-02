@@ -53,11 +53,13 @@
   --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --font-brand: "Redaction", "LT Soul", Georgia, serif;
 
-  /* Body copy runs almost entirely on text-xs; bumped to the old text-sm
-     size/line-height so Geist reads larger site-wide without touching every
-     page individually. */
+  /* Type scale. Body copy is text-sm (16px / 1.6); text-xs (14px) is for UI —
+     buttons, chips, links in lists, meta lines. Nothing on the site goes below
+     12px, and only uppercase tracked labels go that small. */
   --text-xs: 0.875rem;
   --text-xs--line-height: calc(1.25 / 0.875);
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.6;
 
   /* Colour system — the whole site's palette lives here. Components only use these
      semantic names (bg-page, text-ink, bg-saffron…), so re-theming means editing
@@ -86,7 +88,8 @@
 
   /* Text */
   --color-ink: #3b2a20;
-  --color-ink-muted: #75665a;
+  /* Secondary text: about 8:1 on page, so long paragraphs stay crisp. */
+  --color-ink-muted: #5a4a3e;
   --color-on-dark: #fffdf7;
   --color-on-dark-muted: #e8dcc8;
   --color-on-saffron: #ffffff;
@@ -102,6 +105,10 @@
 
 .font-brand {
   font-weight: 500;
+}
+
+body {
+  line-height: 1.6;
 }
 
 /* Review cards lift off the page on a sheer earth-brown shadow rather than a

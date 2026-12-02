@@ -5,6 +5,7 @@ import Layout from '../../../layouts/Layout.astro';
 import DestinationCard from '../../../components/DestinationCard.astro';
 import RegionCard from '../../../components/RegionCard.astro';
 import ContactButtons from '../../../components/ContactButtons.astro';
+import HeroStats from '../../../components/HeroStats.astro';
 import CustomiseNote from '../../../components/CustomiseNote.astro';
 import { SITE } from '../../../consts';
 import {
@@ -66,19 +67,21 @@ const jsonLd = {
     <div class="absolute inset-0 -z-10 bg-gradient-to-r from-page/95 via-page/75 via-50% to-page/20"></div>
 
     <div class="mx-auto max-w-7xl px-4 sm:px-6" data-reveal="up">
-      <h1 class="font-brand max-w-3xl text-4xl leading-tight text-earth sm:text-6xl">
+      <h1 class="font-brand max-w-4xl text-4xl leading-tight text-balance text-earth sm:text-6xl">
         Explore every corner of India
       </h1>
       <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
-        All 28 states and 8 union territories, A to Z — with the temples and places worth visiting
-        in each. Pick a state, and we'll build the trip around your dates, pace and people.
+        Every state and union territory, A to Z — with the temples and places worth visiting
+        in each. Pick one, and we'll build the trip around your dates, pace and people.
       </p>
 
-      <dl class="mt-7 flex flex-wrap gap-x-8 gap-y-3">
-        <div><dt class="sr-only">States</dt><dd class="font-brand text-3xl text-earth">28 <span class="font-sans text-xs text-ink-muted">states</span></dd></div>
-        <div><dt class="sr-only">Union territories</dt><dd class="font-brand text-3xl text-earth">8 <span class="font-sans text-xs text-ink-muted">union territories</span></dd></div>
-        <div><dt class="sr-only">Destinations</dt><dd class="font-brand text-3xl text-earth">{destinationCount}+ <span class="font-sans text-xs text-ink-muted">destinations</span></dd></div>
-      </dl>
+      <HeroStats
+        stats={[
+          { value: 28, label: 'States' },
+          { value: 8, label: 'Territories' },
+          { value: `${destinationCount}+`, label: 'Destinations' },
+        ]}
+      />
 
     </div>
   </section>
@@ -133,8 +136,7 @@ const jsonLd = {
     <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p class="text-[10px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">Islands, capitals and the high Himalaya</p>
-          <h2 id="uts-heading" class="font-brand mt-2 text-3xl text-earth sm:text-4xl">All 8 union territories</h2>
+          <h2 id="uts-heading" class="font-brand text-3xl text-earth sm:text-4xl">All 8 union territories</h2>
         </div>
         <p class="text-xs text-ink-muted" data-directory-count></p>
       </div>
@@ -168,7 +170,7 @@ const jsonLd = {
 
   {/* Photo credits, required by the Creative Commons licences */}
   <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-    <details class="text-[11px] text-ink-muted">
+    <details class="text-[13px] text-ink-muted">
       <summary class="cursor-pointer hover:text-saffron-deep">Photo credits</summary>
       <ul class="mt-3 columns-1 gap-6 sm:columns-2 lg:columns-3">
         {allRegions.map((r) => ({ label: r.name, credit: r.credit })).map(({ label, credit }) => (
@@ -189,7 +191,7 @@ const jsonLd = {
     border: 1px solid var(--color-line);
     background: var(--color-card);
     padding: 0.375rem 0.85rem;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 500;
     color: var(--color-earth);
     transition: background-color 150ms, color 150ms, border-color 150ms;

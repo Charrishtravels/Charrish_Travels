@@ -1,0 +1,87 @@
+{
+  "bhutan/buddha-dordenma": {
+    "file": "Buddha Dordenma Panoramic.jpg",
+    "artist": "Jyotishkardey",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buddha_Dordenma_Panoramic.jpg"
+  },
+  "bhutan/chele-la-pass": {
+    "file": "Chele La Pass - Paro - during LGFC - Bhutan 2019 (04).jpg",
+    "artist": "Vinayaraj",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chele_La_Pass_-_Paro_-_during_LGFC_-_Bhutan_2019_(04).jpg"
+  },
+  "bhutan/chimi-lhakhang": {
+    "article": "Chimi Lhakhang",
+    "file": "Chimi_Lhakhang,_Bhutan_02.jpg",
+    "artist": "Bernard Gagnon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chimi_Lhakhang,_Bhutan_02.jpg"
+  },
+  "bhutan/dochula-pass": {
+    "article": "Dochula Pass",
+    "file": "Druk_Wangyal_Chortens,_Bhutan_01.jpg",
+    "artist": "Bernard Gagnon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Druk_Wangyal_Chortens,_Bhutan_01.jpg"
+  },
+  "bhutan/kyichu-lhakhang": {
+    "article": "Kyichu Lhakhang",
+    "file": "Kyichu_Lhakhang-060701.JPG",
+    "artist": "Christopher J. Fynn",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kyichu_Lhakhang-060701.JPG"
+  },
+  "bhutan/motithang-takin-preserve": {
+    "article": "Motithang Takin Preserve",
+    "file": "Takin,_Thimphu_mini-zoo.jpg",
+    "artist": "Stephen Shephard",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Takin,_Thimphu_mini-zoo.jpg"
+  },
+  "bhutan/paro-taktsang": {
+    "article": "Paro Taktsang",
+    "file": "Paro_Taktsang,_Bhutan_(edited).jpg",
+    "artist": "Original: Nina R from Africa Derivative work: UnpetitproleX",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paro_Taktsang,_Bhutan_(edited).jpg"
+  },
+  "bhutan/phobjikha-valley": {
+    "article": "Phobjikha Valley",
+    "file": "The_Phobjikha_Valley.jpg",
+    "artist": "Phuentsho",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Phobjikha_Valley.jpg"
+  },
+  "bhutan/punakha-dzong": {
+    "article": "Punakha Dzong",
+    "file": "Punakha_Dzong,_Bhutan_02.jpg",
+    "artist": "Bernard Gagnon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong,_Bhutan_02.jpg"
+  },
+  "bhutan/punakha-suspension-bridge": {
+    "file": "Punakha 3-74, suspension bridge.jpg",
+    "artist": "Doug Knuth",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punakha_3-74,_suspension_bridge.jpg"
+  },
+  "bhutan/thimphu": {
+    "article": "Thimphu",
+    "file": "Tashichödzong_Thimphu-2008-01-23.jpg",
+    "artist": "Christopher J. Fynn",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tashich%C3%B6dzong_Thimphu-2008-01-23.jpg"
+  }
+}

@@ -1,0 +1,25 @@
+---
+interface Props {
+  stats: { value: string | number; label: string }[];
+}
+
+const { stats } = Astro.props;
+---
+
+{/* A small panel of figures under a page's intro, styled like the facts bar on the
+    state and country pages. Number on top, caption below (flex-col-reverse keeps
+    the dt before the dd for screen readers). Columns are equal width from sm up,
+    set by the longest caption, so keep captions to a word of similar length. On
+    phones each column hugs its content instead, with tighter padding and tracking,
+    so three still fit side by side. */}
+<dl
+  class="mt-8 inline-grid grid-cols-[repeat(var(--cols),auto)] divide-x divide-line overflow-hidden rounded-2xl border border-line bg-card/90 shadow-lg backdrop-blur-sm sm:grid-cols-[repeat(var(--cols),minmax(0,1fr))]"
+  style={`--cols: ${stats.length};`}
+>
+  {stats.map((s) => (
+    <div class="flex flex-col-reverse justify-end px-3 py-3.5 sm:px-7 sm:py-4">
+      <dt class="mt-1 text-[12px] font-semibold tracking-[0.06em] text-maroon uppercase sm:tracking-[0.16em]">{s.label}</dt>
+      <dd class="font-brand text-3xl leading-none text-earth sm:text-4xl">{s.value}</dd>
+    </div>
+  ))}
+</dl>

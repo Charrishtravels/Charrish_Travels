@@ -33,7 +33,16 @@ export const countrySchema = z.object({
 
 export type Country = z.infer<typeof countrySchema>;
 
-const placeList = z.array(z.object({ name: z.string(), blurb: z.string() }));
+const placeList = z.array(
+  z.object({
+    name: z.string(),
+    blurb: z.string(),
+    /** English Wikipedia article whose lead image becomes this place's thumbnail. Optional: places without one show a number instead. */
+    photoArticle: z.string().optional(),
+    /** A specific Wikimedia Commons file, for when the article has no usable lead image. */
+    photoFile: z.string().optional(),
+  }),
+);
 
 /** Long-form content for a country's own page, from ./details/*.json keyed by slug. */
 export const detailSchema = z.object({
