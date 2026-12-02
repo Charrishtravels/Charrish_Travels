@@ -28,5 +28,3 @@ export const TOUR_CATEGORIES = [
 ] as const;
 
 export type TourCategory = (typeof TOUR_CATEGORIES)[number]['slug'];
-
-export const tourHref = (category: string, id: string) => `/tours/${category}/${id}`;

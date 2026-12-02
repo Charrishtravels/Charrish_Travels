@@ -1,8 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Layout from '../../../layouts/Layout.astro';
-import DestinationCard from '../../../components/DestinationCard.astro';
 import RegionCard from '../../../components/RegionCard.astro';
 import ContactButtons from '../../../components/ContactButtons.astro';
 import HeroStats from '../../../components/HeroStats.astro';
@@ -16,7 +14,6 @@ import {
 } from '../../../data/india';
 import heroPhoto from '../../../assets/hero/himalayan-snow-pass.jpg';
 
-const packages = (await getCollection('destinations')).filter((d) => d.data.category === 'domestic');
 const destinationCount = allRegions.reduce((n, r) => n + r.destinations.length, 0);
 const zones = [...new Set(allRegions.map((r) => r.zone))].sort();
 
@@ -85,17 +82,6 @@ const jsonLd = {
 
     </div>
   </section>
-
-  {packages.length > 0 && (
-    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20" aria-labelledby="packages-heading">
-      <h2 id="packages-heading" class="font-brand text-3xl text-earth sm:text-4xl" data-reveal="up">Ready-made domestic packages</h2>
-      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {packages.map((d) => (
-          <div data-reveal="up"><DestinationCard destination={d} orientation="landscape" /></div>
-        ))}
-      </div>
-    </section>
-  )}
 
   <div>
   <div class="mx-auto max-w-7xl px-4 pt-10 sm:px-6">

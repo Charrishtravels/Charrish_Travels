@@ -26,13 +26,6 @@ const rendered = await Promise.all(testimonials.map((t) => render(t)));
         <button id="logout-button" class="text-xs font-medium text-saffron-deep hover:underline">Log out</button>
       </div>
 
-      <a
-        href="/admin/index.html#/collections/testimonials/new"
-        class="mt-6 inline-block rounded-full bg-saffron px-6 py-3 text-xs font-semibold text-on-saffron hover:bg-saffron-deep"
-      >
-        Add a review
-      </a>
-
       <div id="review-section" class="mt-10 hidden">
         <h2 class="font-brand text-3xl text-earth">Pending reviews</h2>
         <div id="pending-list" class="mt-4 space-y-4"></div>
@@ -40,6 +33,9 @@ const rendered = await Promise.all(testimonials.map((t) => render(t)));
 
       <div class="mt-10">
         <h2 class="font-brand text-3xl text-earth">Current reviews</h2>
+        <p class="mt-2 text-xs text-ink-muted">
+          Placeholder reviews shown on the site until genuine customer reviews are approved.
+        </p>
         {testimonials.length === 0 && (
           <p class="mt-4 text-xs text-ink-muted">No reviews yet.</p>
         )}
@@ -48,14 +44,8 @@ const rendered = await Promise.all(testimonials.map((t) => render(t)));
             const { Content } = rendered[i];
             return (
               <blockquote class="relative rounded-xl border border-line bg-card p-6 shadow-review">
-                <a
-                  href={`/admin/index.html#/collections/testimonials/entries/${t.id}`}
-                  class="absolute right-4 top-4 rounded-full border border-line px-3 py-1 text-[0.65rem] font-semibold text-ink hover:bg-sand"
-                >
-                  Edit
-                </a>
                 <div class="text-temple-gold" aria-hidden="true">{'★'.repeat(t.data.rating)}{'☆'.repeat(5 - t.data.rating)}</div>
-                <div class="mt-2 pr-14 text-xs text-ink-muted italic">
+                <div class="mt-2 text-xs text-ink-muted italic">
                   <Content />
                 </div>
                 <footer class="mt-4 text-xs font-semibold text-ink">

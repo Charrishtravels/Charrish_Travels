@@ -1,8 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Layout from '../../../layouts/Layout.astro';
-import DestinationCard from '../../../components/DestinationCard.astro';
 import ContactButtons from '../../../components/ContactButtons.astro';
 import HeroStats from '../../../components/HeroStats.astro';
 import CountryCard from '../../../components/CountryCard.astro';
@@ -10,8 +8,6 @@ import CustomiseNote from '../../../components/CustomiseNote.astro';
 import { SITE } from '../../../consts';
 import { countries, countriesByContinent, countryHref } from '../../../data/world';
 import heroPhoto from '../../../assets/hero/swiss-alpine-village.jpg';
-
-const ready = (await getCollection('destinations')).filter((d) => d.data.category === 'international');
 
 // Every place listed on the country pages: sightseeing plus temples and sacred sites.
 const placesIn = (list: typeof countries) =>
@@ -113,15 +109,6 @@ const jsonLd = {
     ))}
     <p class="mx-auto hidden max-w-7xl px-4 py-16 text-center text-sm text-ink-muted" data-directory-empty>No countries match — try another name, or ask us on WhatsApp.</p>
   </div>
-
-  {ready.length > 0 && (
-    <section class="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-16" aria-labelledby="ready-heading">
-      <h2 id="ready-heading" class="font-brand text-3xl text-earth sm:text-4xl">Departures with set itineraries</h2>
-      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {ready.map((d) => <div><DestinationCard destination={d} orientation="landscape" /></div>)}
-      </div>
-    </section>
-  )}
 
   {/* Contact band */}
   <section class="bg-earth py-12 sm:py-16">

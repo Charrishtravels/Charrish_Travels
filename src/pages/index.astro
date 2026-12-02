@@ -6,7 +6,6 @@ import HeroCarousel from '../components/HeroCarousel.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import ContactButtons from '../components/ContactButtons.astro';
 import RouteWatermark from '../components/RouteWatermark.astro';
-import PackageCarousel from '../components/PackageCarousel.astro';
 import { SITE } from '../consts';
 import { states, unionTerritories, regionBySlug, regionHref } from '../data/india';
 import { countries, countryHref } from '../data/world';
@@ -19,9 +18,6 @@ import maldives from '../assets/hero/maldives.jpg';
 import himalayanSnowPass from '../assets/hero/himalayan-snow-pass.jpg';
 import rockCutTempleHall from '../assets/hero/rock-cut-temple-hall.jpg';
 import statsBackground from '../assets/stats-varanasi.jpg';
-
-const destinations = await getCollection('destinations');
-const featured = destinations.filter((d) => d.data.featured);
 
 const testimonials = await getCollection('testimonials');
 const shuffledTestimonials = [...testimonials].sort(() => Math.random() - 0.5).slice(0, 3);
@@ -201,24 +197,6 @@ const secondaryButton =
       ))}
     </div>
   </section>
-
-  {featured.length > 0 && (
-  <section class="mx-auto max-w-5xl px-4 pb-14 sm:px-6 sm:pb-20">
-    <div class="mb-2 flex flex-wrap items-center justify-between gap-4" data-reveal="up">
-      <h2 class="font-brand text-3xl text-earth sm:text-4xl">Featured tours</h2>
-      <a
-        href="/tours/domestic"
-        class="hidden w-fit shrink-0 items-center gap-2 rounded-full bg-saffron px-6 py-3 text-xs font-semibold text-on-saffron transition-all duration-200 hover:scale-105 hover:bg-saffron-deep active:scale-95 sm:inline-flex"
-      >
-        View more
-        <span class="text-on-saffron/70" aria-hidden="true">→</span>
-      </a>
-    </div>
-    <div data-reveal="up" style="--reveal-delay: 120ms">
-      <PackageCarousel destinations={featured} />
-    </div>
-  </section>
-  )}
 
   {/* Why it's custom */}
   <section id="customised" class="relative scroll-mt-12 overflow-hidden bg-sand px-4 py-14 sm:px-6 sm:py-20">

@@ -79,7 +79,7 @@ const imageURL = new URL(image ?? defaultShareImage.src, Astro.site);
         window.netlifyIdentity.on('init', (user) => {
           if (!user) {
             window.netlifyIdentity.on('login', () => {
-              document.location.href = '/admin/manage';
+              document.location.href = '/admin/reviews';
             });
           }
         });
