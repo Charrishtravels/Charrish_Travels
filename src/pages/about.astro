@@ -146,13 +146,13 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
     {/* The opening line runs the full measure rather than a half column, so it
         breaks two or three times instead of five. */}
     <div data-reveal="up">
-      <p class="text-[11px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">{SITE.name} – Your Journey, Our Commitment</p>
+      <p class="text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">{SITE.name} – Your Journey, Our Commitment</p>
       <p class="font-brand mt-3 max-w-5xl text-2xl leading-snug text-earth sm:text-3xl">
         At {SITE.name}, we believe every journey deserves thoughtful planning and personal attention.
       </p>
 
       <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,62ch)_1fr] lg:gap-16">
-        <div class="space-y-4 border-l-2 border-temple-gold/60 pl-5 text-xs leading-relaxed text-ink-muted sm:text-sm">
+        <div class="space-y-4 border-l-2 border-temple-gold/60 pl-5 text-sm leading-relaxed text-ink-muted">
           <p>
             We are a travel company offering customised domestic and international holidays, pilgrimage
             tours, family vacations, group tours, hotel reservations, flight bookings and comprehensive
@@ -175,7 +175,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
         </div>
 
         <div>
-          <h2 class="text-[11px] font-semibold tracking-[0.2em] text-maroon uppercase">What we do</h2>
+          <h2 class="text-[12px] font-semibold tracking-[0.2em] text-maroon uppercase">What we do</h2>
           <ul class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             {SERVICES.map((service) => (
               <li class="flex items-center gap-2.5 rounded-xl border border-line bg-card px-4 py-3 text-xs font-medium text-earth sm:text-sm">
@@ -283,7 +283,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
     <div class="overflow-hidden rounded-3xl border border-line bg-card">
       <div class="grid lg:grid-cols-[1.1fr_1fr]">
         <div class="p-6 sm:p-10" data-reveal="up">
-          <p class="flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">
+          <p class="flex items-center gap-2 text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">
             <svg viewBox="0 0 20 20" class="h-3.5 w-3.5 text-temple-gold" aria-hidden="true"><path d={STAR_PATH} fill="currentColor" /></svg>
             Visa Assistance
           </p>
@@ -297,12 +297,12 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
             for destinations worldwide.
           </p>
 
-          <h3 class="mt-7 text-[11px] font-semibold tracking-[0.18em] text-maroon uppercase">Visa types</h3>
+          <h3 class="mt-7 text-[12px] font-semibold tracking-[0.18em] text-maroon uppercase">Visa types</h3>
           <ul class="mt-3 flex flex-wrap gap-2">
             {VISA_TYPES.map((t) => <li class="rounded-full bg-sand px-3 py-1.5 text-xs font-medium text-earth">{t}</li>)}
           </ul>
 
-          <h3 class="mt-6 text-[11px] font-semibold tracking-[0.18em] text-maroon uppercase">Destinations include</h3>
+          <h3 class="mt-6 text-[12px] font-semibold tracking-[0.18em] text-maroon uppercase">Destinations include</h3>
           <ul class="mt-3 flex flex-wrap gap-2">
             {VISA_COUNTRIES.map((c) => <li class="rounded-full border border-line px-3 py-1.5 text-xs text-ink">{c}</li>)}
           </ul>
@@ -313,7 +313,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
           <ol class="mt-5 space-y-3">
             {VISA_SERVICES.map((service, i) => (
               <li class="flex items-start gap-3 text-sm text-ink">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-maroon text-[11px] font-semibold text-on-dark">{i + 1}</span>
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-maroon text-[13px] font-semibold text-on-dark">{i + 1}</span>
                 <span class="pt-0.5">{service}</span>
               </li>
             ))}
@@ -330,7 +330,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
             <WhatsAppIcon class="h-4 w-4" />
             Ask about your visa
           </a>
-          <p class="mt-auto pt-6 text-[11px] leading-relaxed text-ink-muted">
+          <p class="mt-auto pt-6 text-[13px] leading-relaxed text-ink-muted">
             <strong class="font-semibold">Note:</strong> Visa approval and processing timelines are solely at the discretion of
             the respective embassy or immigration authority. We do not guarantee visa approvals.
           </p>
@@ -351,7 +351,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
           <path d={STAR_PATH} fill="currentColor" />
         </svg>
         <h2 class="font-brand mt-4 text-2xl text-earth">More than just a booking</h2>
-        <p class="mt-3 text-xs leading-relaxed text-ink-muted sm:text-sm">
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
           From planning to your return, our team stays connected to make your journey smooth and
           stress-free. We take care of the details so you can focus on creating unforgettable
           memories.
@@ -363,7 +363,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
           <path d={STAR_PATH} fill="currentColor" />
         </svg>
         <h2 class="font-brand mt-4 text-2xl text-earth">Our promise</h2>
-        <p class="mt-3 text-xs leading-relaxed text-ink-muted sm:text-sm">
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
           Your journey is more than a booking. It’s an experience we’re proud to help you create.
         </p>
         <p class="font-brand mt-auto pt-5 text-sm tracking-[0.15em] text-saffron-deep uppercase">Your journey. Our care.</p>

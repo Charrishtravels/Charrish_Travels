@@ -116,6 +116,34 @@ export const countries: CountryWithPhoto[] = parse(countrySchema, countryFiles).
 
 export const countryHref = (slug: string) => `/world/${slug}`;
 
+// Place thumbnails on the country pages: src/assets/world/places/<country>/<place>.jpg,
+// fetched by scripts/fetch-photos.mjs for places that name a photoArticle or photoFile.
+const placePhotos = import.meta.glob<ImageMetadata>('../../assets/world/places/*/*.{jpg,jpeg,png,webp}', {
+  eager: true,
+  import: 'default',
+});
+const placeCredits = import.meta.glob<Record<string, PhotoCredit>>('./place-photo-credits.json', {
+  eager: true,
+  import: 'default',
+});
+const placeCreditBySlug: Record<string, PhotoCredit> = Object.values(placeCredits)[0] ?? {};
+
+// Must match slugify() in scripts/fetch-photos.mjs.
+const placeSlug = (name: string) =>
+  name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** A place's thumbnail and its credit, or null when the place has no photo yet. */
+export const placePhotoFor = (countrySlug: string, place: { name: string; photoArticle?: string; photoFile?: string }) => {
+  if (!place.photoArticle && !place.photoFile) return null;
+  const key = `${countrySlug}/${placeSlug(place.name)}`;
+  const hit = Object.entries(placePhotos).find(([p]) => p.replace(/^.*\/places\//, '').replace(/\.\w+$/, '') === key);
+  const credit = placeCreditBySlug[key];
+  if (hit && credit) return { photo: hit[1], credit };
+  // Named but not downloaded yet: fine while working in dev, a build error otherwise.
+  if (import.meta.env.DEV) return null;
+  throw new Error(`Missing place photo for ${key} — run: node scripts/fetch-photos.mjs`);
+};
+
 /** Countries grouped by continent, A–Z within each. */
 export const countriesByContinent = CONTINENTS.map((continent) => ({
   continent,

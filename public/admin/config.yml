@@ -20,7 +20,7 @@ collections:
     create: true
     slug: '{{slug}}'
     fields:
-      - { label: Title, name: title, widget: string, hint: 'e.g. Tamil Nadu Divine Temple Yatra' }
+      - { label: Title, name: title, widget: string, hint: 'e.g. Kerala Backwaters & Hills' }
       - { label: Location, name: location, widget: string, hint: 'Shown as the small badge above the title, e.g. Tamil Nadu' }
       - { label: Summary, name: summary, widget: text, hint: 'Short one-line summary shown on package cards' }
       - { label: Hero Image, name: heroImage, widget: image }

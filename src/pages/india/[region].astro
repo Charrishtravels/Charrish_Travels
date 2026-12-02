@@ -97,7 +97,7 @@ const facts = [
     {/* Phones: the text covers most of the photo, so wash it lighter for legibility. */}
     <div class="absolute inset-0 -z-10 bg-page/55 sm:hidden"></div>
     <div class="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20" data-reveal="up">
-      <p class="flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">
+      <p class="flex items-center gap-2 text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">
         <svg viewBox="0 0 20 20" class="h-3.5 w-3.5 text-temple-gold" aria-hidden="true"><path d={STAR_PATH} fill="currentColor" /></svg>
         {kindLabel} · {region.zone} India
       </p>
@@ -110,7 +110,7 @@ const facts = [
     <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-lg lg:grid-cols-4">
       {facts.map((f) => (
         <div class="bg-card px-4 py-3.5 sm:px-5 sm:py-4">
-          <dt class="text-[10px] font-semibold tracking-[0.18em] text-maroon uppercase">{f.label}</dt>
+          <dt class="text-[12px] font-semibold tracking-[0.18em] text-maroon uppercase">{f.label}</dt>
           <dd class="mt-1 text-sm font-medium text-ink">{f.value}</dd>
         </div>
       ))}
@@ -148,7 +148,7 @@ const facts = [
                 </span>
                 <div>
                   <h3 class="font-brand text-2xl text-earth">{group.title}</h3>
-                  <p class="text-[11px] text-ink-muted">{group.subtitle} · {group.places.length} places</p>
+                  <p class="text-[13px] text-ink-muted">{group.subtitle} · {group.places.length} places</p>
                 </div>
               </div>
               <ol class="mt-5 flex-1 space-y-4">
@@ -156,8 +156,8 @@ const facts = [
                   <li class="flex gap-3 border-t border-line pt-4 first:border-t-0 first:pt-0">
                     <span class="font-brand flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-temple-gold text-xs text-temple-gold">{i + 1}</span>
                     <div>
-                      <h4 class="text-sm font-semibold text-earth">{d.name}</h4>
-                      <p class="mt-0.5 text-xs leading-relaxed text-ink-muted">{d.blurb}</p>
+                      <h4 class="text-xs font-semibold text-earth">{d.name}</h4>
+                      <p class="mt-0.5 text-sm leading-relaxed text-ink-muted">{d.blurb}</p>
                     </div>
                   </li>
                 ))}
@@ -217,7 +217,7 @@ const facts = [
     <a href={regionHref(next.slug)} class="max-w-[45%] text-right text-earth hover:text-saffron-deep">{next.name} →</a>
   </nav>
 
-  <p class="mx-auto max-w-6xl px-4 pb-8 text-[11px] text-ink-muted sm:px-6">
+  <p class="mx-auto max-w-6xl px-4 pb-8 text-[13px] text-ink-muted sm:px-6">
     Photo: <a href={region.credit.sourceUrl} target="_blank" rel="noopener nofollow" class="underline">{region.credit.artist}</a>,{' '}
     {region.credit.licenseUrl ? <a href={region.credit.licenseUrl} target="_blank" rel="noopener nofollow" class="underline">{region.credit.license}</a> : region.credit.license}, via Wikimedia Commons
   </p>

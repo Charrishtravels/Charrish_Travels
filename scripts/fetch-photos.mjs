@@ -1,7 +1,9 @@
 // Downloads one Wikimedia Commons photo per Indian state/UT (src/assets/india/) and per
 // international country (src/assets/world/), and records author + licence in each
-// set's photo-credits.json so the pages can credit them. Re-run after changing a
-// `photoArticle`; existing files are skipped unless --force is passed.
+// set's photo-credits.json so the pages can credit them. Places on the country pages
+// that name a `photoArticle` (or a specific Commons `photoFile`) also get a thumbnail
+// in src/assets/world/places/. Re-run after changing either; existing files are
+// skipped unless --force is passed.
 //
 //   node scripts/fetch-photos.mjs [--force]
 
@@ -38,8 +40,8 @@ async function leadImageFile(article) {
   return page.pageimage;
 }
 
-async function commonsInfo(file) {
-  const url = `https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata|mime&iiurlwidth=${WIDTH}&titles=${encodeURIComponent('File:' + file)}`;
+async function commonsInfo(file, width = WIDTH) {
+  const url = `https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata|mime&iiurlwidth=${width}&titles=${encodeURIComponent('File:' + file)}`;
   const data = await (await get(url)).json();
   const info = Object.values(data.query.pages)[0].imageinfo?.[0];
   if (!info) throw new Error(`no Commons info for ${file}`);
@@ -58,10 +60,34 @@ async function commonsInfo(file) {
 
 const extFor = (mime) => ({ 'image/png': 'png', 'image/webp': 'webp' })[mime] ?? 'jpg';
 
-// Each set: which JSON files list the photos, and where the photos and credits go.
+// Must match placeSlug() in src/data/world/index.ts.
+const slugify = (s) =>
+  s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Each set: which JSON files list the photos, how to read the jobs out of one
+// file, and where the photos and credits go.
+const cardJobs = (rows) => rows.map((r) => ({ key: r.slug, article: r.photoArticle }));
+// Place thumbnails, opt-in: only places that name a photoArticle, or a photoFile
+// when the article has no usable lead image. Keyed "<country>/<place>", saved
+// under a folder per country.
+const placeJobs = (bySlug) =>
+  Object.entries(bySlug).flatMap(([country, d]) =>
+    [...d.destinations, ...d.devotional]
+      .filter((p) => p.photoArticle || p.photoFile)
+      .map((p) => ({ key: `${country}/${slugify(p.name)}`, article: p.photoArticle, file: p.photoFile })),
+  );
+
 const SETS = [
-  { data: 'src/data/india', files: (f) => f.startsWith('regions/'), assets: 'src/assets/india' },
-  { data: 'src/data/world', files: (f) => /^countries-.*\.json$/.test(f), assets: 'src/assets/world' },
+  { data: 'src/data/india', files: (f) => f.startsWith('regions/'), jobs: cardJobs, assets: 'src/assets/india' },
+  { data: 'src/data/world', files: (f) => /^countries-.*\.json$/.test(f), jobs: cardJobs, assets: 'src/assets/world' },
+  {
+    data: 'src/data/world',
+    files: (f) => f.startsWith('details/'),
+    jobs: placeJobs,
+    assets: 'src/assets/world/places',
+    credits: 'place-photo-credits.json',
+    width: 640,
+  },
 ];
 
 const listJson = async (dir) => {
@@ -79,36 +105,37 @@ const failures = [];
 for (const set of SETS) {
   const dataDir = path.join(root, set.data);
   const assetDir = path.join(root, set.assets);
-  const creditsFile = path.join(dataDir, 'photo-credits.json');
+  const creditsFile = path.join(dataDir, set.credits ?? 'photo-credits.json');
   const jobs = [];
   try {
     for (const f of (await listJson(dataDir)).filter(set.files)) {
-      for (const r of JSON.parse(await fs.readFile(path.join(dataDir, f), 'utf8'))) {
-        jobs.push({ key: r.slug, article: r.photoArticle });
-      }
+      jobs.push(...set.jobs(JSON.parse(await fs.readFile(path.join(dataDir, f), 'utf8'))));
     }
   } catch {
     continue; // set not present yet
   }
   totalJobs += jobs.length;
 
-  await fs.mkdir(assetDir, { recursive: true });
   let credits = {};
   try {
     credits = JSON.parse(await fs.readFile(creditsFile, 'utf8'));
   } catch {}
 
-  const existing = new Set(await fs.readdir(assetDir));
   for (const job of jobs) {
-    const have = [...existing].find((f) => f.replace(/\.\w+$/, '') === job.key);
-    if (have && credits[job.key]?.article === job.article && !force) continue;
+    // Keys may hold a folder ("bhutan/thimphu"), so look in the key's own directory.
+    const dir = path.join(assetDir, path.dirname(job.key));
+    const base = path.basename(job.key);
+    await fs.mkdir(dir, { recursive: true });
+    const have = (await fs.readdir(dir)).find((f) => f.replace(/\.\w+$/, '') === base);
+    const prev = credits[job.key];
+    if (have && prev?.article === job.article && (!job.file || prev.file === job.file) && !force) continue;
     try {
-      const file = await leadImageFile(job.article);
-      const info = await commonsInfo(file);
+      const file = job.file ?? (await leadImageFile(job.article));
+      const info = await commonsInfo(file, set.width);
       const ext = extFor(info.mime);
       const buf = Buffer.from(await (await get(info.url)).arrayBuffer());
-      if (have) await fs.rm(path.join(assetDir, have));
-      await fs.writeFile(path.join(assetDir, `${job.key}.${ext}`), buf);
+      if (have) await fs.rm(path.join(dir, have));
+      await fs.writeFile(path.join(dir, `${base}.${ext}`), buf);
       const { url, mime, ...rest } = info;
       credits[job.key] = { article: job.article, file, ...rest };
       console.log(`ok   ${job.key}  <- ${file}`);
