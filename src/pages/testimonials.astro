@@ -17,11 +17,11 @@ const columnB = testimonialCards.filter((_, i) => i % 2 === 1);
     <div class="flex flex-col px-4 py-12 sm:px-6 sm:py-16 lg:w-3/5 lg:py-16">
       <h1 class="font-brand text-5xl text-earth">Testimonials & Reviews</h1>
 
-      <div class="mt-8 grid grid-cols-2 gap-4 overflow-hidden lg:h-full lg:flex-1">
+      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 overflow-hidden lg:h-full lg:flex-1">
         <div class="overflow-hidden lg:h-full">
           <div data-marquee-track class="marquee-track flex flex-col gap-4">
-            {[...columnA, ...columnA].map(({ t, Content }) => (
-              <blockquote class="rounded-xl border border-line bg-card p-4 shadow-review">
+            {[...columnA, ...columnA].map(({ t, Content }, i) => (
+              <blockquote class:list={['rounded-xl border border-line bg-card p-4 shadow-review', i >= columnA.length && 'marquee-dupe']}>
                 <div class="text-temple-gold" aria-hidden="true">{'★'.repeat(t.data.rating)}{'☆'.repeat(5 - t.data.rating)}</div>
                 <div class="mt-2 text-xs text-ink-muted italic">
                   <Content />
@@ -36,8 +36,8 @@ const columnB = testimonialCards.filter((_, i) => i % 2 === 1);
         </div>
         <div class="overflow-hidden lg:h-full">
           <div data-marquee-track class="marquee-track marquee-track-reverse flex flex-col gap-4">
-            {[...columnB, ...columnB].map(({ t, Content }) => (
-              <blockquote class="rounded-xl border border-line bg-card p-4 shadow-review">
+            {[...columnB, ...columnB].map(({ t, Content }, i) => (
+              <blockquote class:list={['rounded-xl border border-line bg-card p-4 shadow-review', i >= columnB.length && 'marquee-dupe']}>
                 <div class="text-temple-gold" aria-hidden="true">{'★'.repeat(t.data.rating)}{'☆'.repeat(5 - t.data.rating)}</div>
                 <div class="mt-2 text-xs text-ink-muted italic">
                   <Content />
@@ -124,6 +124,15 @@ const columnB = testimonialCards.filter((_, i) => i % 2 === 1);
 </Layout>
 
 <style>
+  /* Below lg the marquee doesn't animate and the tracks aren't height-clipped,
+     so the loop copies would just show every review a second time. Hide them;
+     the originals remain as a clean, full-width single/two-column list. */
+  @media (max-width: 1023.98px) {
+    .marquee-dupe {
+      display: none;
+    }
+  }
+
   @media (min-width: 1024px) {
     .marquee-track {
       animation: marquee-up 40s linear infinite;
@@ -381,7 +390,13 @@ const columnB = testimonialCards.filter((_, i) => i % 2 === 1);
         ...originals[i].map((el) => el.cloneNode(true) as HTMLElement),
         ...added[i].map(buildReviewCard),
       ];
-      const loopCopy = column.map((el) => el.cloneNode(true) as HTMLElement);
+      const loopCopy = column.map((el) => {
+        const clone = el.cloneNode(true) as HTMLElement;
+        // Marks these as loop copies so they're hidden below lg, where the
+        // marquee doesn't animate (matches the server-rendered duplicates).
+        clone.classList.add('marquee-dupe');
+        return clone;
+      });
       track.replaceChildren(...column, ...loopCopy);
     });
   }

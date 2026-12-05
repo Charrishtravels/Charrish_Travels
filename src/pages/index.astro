@@ -26,7 +26,6 @@ const testimonialCards = await Promise.all(
 );
 
 const whatsappHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi Charrish Travels, I'd like to plan a trip.")}`;
-const telHref = `tel:${SITE.phone.replace(/\s/g, '')}`;
 
 // Popular picks shown as chips on the two destination cards. A label overrides
 // the data's name where the place is better known by a city or short name.
@@ -47,7 +46,7 @@ const WORLD_PICKS = (
 
 const DESTINATION_CARDS = [
   {
-    eyebrow: 'India',
+    eyebrow: 'Domestic',
     title: `${states.length + unionTerritories.length} states & territories`,
     href: '/tours/domestic',
     photo: regionBySlug('kerala')!.photo,
@@ -140,8 +139,7 @@ const secondaryButton =
 
     <div class="mt-6 flex w-full max-w-sm items-center justify-center gap-3 sm:mt-8 sm:max-w-none">
       <a href="#destinations" class:list={[primaryButton, 'flex-1 sm:flex-none']}>Explore destinations</a>
-      <a href={telHref} class:list={[secondaryButton, 'flex-1 sm:hidden']}>Call us</a>
-      <a href={whatsappHref} target="_blank" rel="noopener" class:list={[secondaryButton, 'hidden sm:inline-flex']}>Chat on WhatsApp</a>
+      <a href={whatsappHref} target="_blank" rel="noopener" class:list={[secondaryButton, 'flex-1 sm:flex-none']}>Chat on WhatsApp</a>
     </div>
   </HeroCarousel>
 
