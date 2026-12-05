@@ -33,10 +33,13 @@ const { slides } = Astro.props;
   </div>
 
   {/* Dark at the top (under the white nav) and the bottom (under the dots), a
-      little lighter through the middle so the photo still reads. */}
-  <div class="absolute inset-0 bg-gradient-to-b from-earth-deep/70 via-earth-deep/45 to-earth-deep/80"></div>
+      little lighter through the middle so the photo still reads. Kept dark enough
+      through the centre that the hero text stays legible on bright slides too. */}
+  <div class="absolute inset-0 bg-gradient-to-b from-earth-deep/75 via-earth-deep/55 to-earth-deep/85"></div>
+  {/* A soft extra scrim right behind the text block for guaranteed contrast. */}
+  <div class="absolute inset-x-0 top-1/2 h-[70%] -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgb(46_27_16_/_0.45)_0%,transparent_70%)]"></div>
 
-  <div class="relative z-10 flex h-full w-full flex-col items-center justify-center px-4 text-center text-on-dark [text-shadow:0_1px_12px_rgb(46_27_16_/_0.6)]">
+  <div class="relative z-10 flex h-full w-full flex-col items-center justify-center px-4 text-center text-on-dark [text-shadow:0_1px_2px_rgb(0_0_0_/_0.7),0_2px_16px_rgb(0_0_0_/_0.55)]">
     <div class="flex w-full max-w-2xl flex-col items-center">
       <slot />
     </div>
