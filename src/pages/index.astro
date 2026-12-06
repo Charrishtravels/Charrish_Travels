@@ -18,6 +18,7 @@ import maldives from '../assets/hero/maldives.jpg';
 import himalayanSnowPass from '../assets/hero/himalayan-snow-pass.jpg';
 import rockCutTempleHall from '../assets/hero/rock-cut-temple-hall.jpg';
 import statsBackground from '../assets/stats-varanasi.jpg';
+import heritageTourOfIndia from '../assets/heritage-tour-of-india.jpg';
 
 const testimonials = await getCollection('testimonials');
 const shuffledTestimonials = [...testimonials].sort(() => Math.random() - 0.5).slice(0, 3);
@@ -63,39 +64,61 @@ const DESTINATION_CARDS = [
   },
 ];
 
+// A photo gallery of popular destinations — a mix of India and the wider world.
+const featuredRegion = (slug: string, label?: string) => {
+  const r = regionBySlug(slug);
+  if (!r) throw new Error(`Featured region "${slug}" not found in the destination data`);
+  return { label: label ?? r.name, tag: 'India', href: regionHref(slug), photo: r.photo, photoAlt: r.photoAlt };
+};
+const featuredCountry = (slug: string, label?: string) => {
+  const c = countries.find((c) => c.slug === slug);
+  if (!c) throw new Error(`Featured country "${slug}" not found in the destination data`);
+  return { label: label ?? c.name, tag: 'International', href: countryHref(slug), photo: c.photo, photoAlt: c.photoAlt };
+};
+
+const FEATURED = [
+  featuredRegion('kerala'),
+  featuredCountry('switzerland'),
+  featuredRegion('rajasthan'),
+  featuredCountry('maldives'),
+  featuredRegion('jammu-and-kashmir', 'Kashmir'),
+  featuredCountry('indonesia', 'Bali'),
+  featuredRegion('himachal-pradesh'),
+  featuredCountry('uae', 'Dubai'),
+];
+
 const HERO_SERVICES = ['Customised Tours', 'Guided Tours', 'Visa', 'Flights'];
 
 const statsBackgroundOptimized = await getImage({ src: statsBackground, width: 1600, format: 'webp' });
 
-// TODO: swap in the real numbers once they're confirmed.
 const STATS = [
   {
-    target: 200,
-    suffix: '+',
-    decimals: 0,
-    label: 'Tours curated',
-    icon: '<rect x="5" y="8.5" width="14" height="11.5" rx="1.5" /><path d="M9.5 8.5V6a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 6v2.5" /><line x1="5" y1="13" x2="19" y2="13" /><line x1="10" y1="8.5" x2="10" y2="20" /><line x1="14" y1="8.5" x2="14" y2="20" />',
-  },
-  {
-    target: 20,
+    target: 25,
     suffix: '+',
     decimals: 0,
     label: 'Years of experience',
-    icon: '<path d="M4 11.5 12 4l8 7.5" /><path d="M6 10.5V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-8.5" /><path d="M10 20v-4.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20" />',
+    icon: '<circle cx="12" cy="9" r="5" /><path d="M8.5 13 7 21l5-3 5 3-1.5-8" />',
   },
   {
-    target: 5000,
-    suffix: '+',
-    decimals: 0,
-    label: 'Happy travellers',
+    target: 2.5,
+    suffix: 'M+',
+    decimals: 1,
+    label: 'Happy customers',
     icon: '<circle cx="12" cy="5.2" r="2" /><rect x="9.7" y="8" width="4.6" height="6" rx="1.3" /><path d="M9.7 9.3H8a1 1 0 0 0-1 1v2.4a1 1 0 0 0 1 1h1.7" /><path d="M9.6 14l-2 6" /><path d="M14.4 14l2 6" /><path d="M14.3 8.6l3-1.6" />',
   },
   {
-    target: 4.8,
-    suffix: '',
-    decimals: 1,
-    label: 'Average rating',
-    icon: '<path d="M12 3.8l1.9 4.5 4.9.5-3.7 3.3 1.1 4.8L12 14.4l-4.2 2.5 1.1-4.8-3.7-3.3 4.9-.5L12 3.8z" fill="currentColor" stroke="none" /><path d="M4.3 4.3l1 1M19.7 4.3l-1 1M3.3 12h1.4M20.7 12h-1.4M5.8 19l1-1M18.2 18l1 1" />',
+    target: 1500,
+    suffix: '+',
+    decimals: 0,
+    label: 'Group & custom packages',
+    icon: '<rect x="5" y="8.5" width="14" height="11.5" rx="1.5" /><path d="M9.5 8.5V6a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 6v2.5" /><line x1="5" y1="13" x2="19" y2="13" /><line x1="10" y1="8.5" x2="10" y2="20" /><line x1="14" y1="8.5" x2="14" y2="20" />',
+  },
+  {
+    target: 100,
+    suffix: '%',
+    decimals: 0,
+    label: 'Customised itineraries',
+    icon: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" />',
   },
 ];
 
@@ -118,21 +141,9 @@ const secondaryButton =
       { src: rockCutTempleHall, alt: 'Sunlit pillared hall of a rock-cut temple' },
     ]}
   >
-    <span class="relative mx-auto mb-4 flex items-center justify-center sm:mb-5">
-      <span aria-hidden="true" class="absolute h-24 w-24 rounded-full bg-white/70 blur-2xl sm:h-32 sm:w-32"></span>
-      <img
-        src="/images/logo.png"
-        alt=""
-        aria-hidden="true"
-        width="112"
-        height="112"
-        class="relative h-20 w-auto sm:h-28"
-      />
-    </span>
-
     <div class="flex items-center justify-center gap-2 sm:gap-3">
       <span class="hidden h-px w-10 bg-temple-gold/80 sm:block"></span>
-      <p class="font-brand text-[12px] tracking-[0.25em] text-on-dark-muted uppercase sm:text-sm sm:tracking-[0.35em]">{SITE.name}</p>
+      <p class="font-brand text-[12px] font-semibold tracking-[0.25em] text-on-dark uppercase sm:text-sm sm:tracking-[0.35em]">{SITE.name}</p>
       <span class="hidden h-px w-10 bg-temple-gold/80 sm:block"></span>
     </div>
 
@@ -155,41 +166,92 @@ const secondaryButton =
     </div>
   </HeroCarousel>
 
-  {/* Where we take you */}
-  <section id="destinations" class="mx-auto max-w-5xl scroll-mt-12 px-4 py-14 sm:px-6 sm:py-20">
-    <h2 class="font-brand text-3xl text-earth sm:text-4xl" data-reveal="up">Where we take you</h2>
-    <p class="mt-2 text-sm text-ink-muted" data-reveal="up">
-      Across India and around the world, every trip planned to your dates and your pace.
-    </p>
-
-    <div class="mt-8 grid gap-5 sm:grid-cols-2">
-      {DESTINATION_CARDS.map((card, i) => (
-        <div class="overflow-hidden rounded-2xl border border-line bg-card shadow-sm" data-reveal="up" style={`--reveal-delay: ${i * 120}ms`}>
-          <a href={card.href} class="group relative block aspect-[16/10] overflow-hidden">
-            <Image
-              src={card.photo}
-              alt={card.photoAlt}
-              widths={[480, 800, 1100]}
-              sizes="(min-width: 640px) 50vw, 100vw"
-              class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-earth-deep/85 via-earth-deep/30 to-transparent"></div>
-            <div class="absolute inset-x-0 bottom-0 p-5 text-on-dark">
-              <p class="text-[12px] font-semibold tracking-[0.2em] text-on-dark-muted uppercase">{card.eyebrow}</p>
-              <p class="font-brand mt-1 flex items-center gap-2 text-2xl sm:text-3xl">
-                {card.title}
-                <span class="text-temple-gold transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
-              </p>
-            </div>
+  {/* About */}
+  <section id="about" class="scroll-mt-12 bg-sand px-4 py-14 sm:px-6 sm:py-20">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
+      <div data-reveal="up">
+        <p class="text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">{SITE.name} – Your Journey, Our Commitment</p>
+        <h2 class="font-brand mt-3 text-3xl leading-snug text-earth sm:text-4xl">
+          Every journey deserves thoughtful planning and personal attention.
+        </h2>
+        <p class="mt-5 max-w-[62ch] text-sm leading-relaxed text-ink-muted sm:text-base">
+          We're a travel company based in Hyderabad, planning customised holidays across India and
+          around the world. From the first conversation to your return, we handle the itinerary, the
+          bookings and everything on the ground — built around who's travelling and what the trip is for.
+        </p>
+        <ul class="mt-6 flex flex-wrap gap-2">
+          {['Customised holidays', 'Temple & pilgrimage tours', 'Group tours', 'Visa & flight assistance'].map((s) => (
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-xs font-medium text-earth">
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-temple-gold"></span>
+              {s}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <p class="inline-flex items-center gap-2 text-xs font-medium text-maroon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true">
+              <path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            Hyderabad, India
+          </p>
+          <a
+            href="/about"
+            class="inline-flex w-fit items-center gap-2 rounded-full bg-saffron px-6 py-3 text-xs font-semibold text-on-saffron transition-all duration-200 hover:scale-105 hover:bg-saffron-deep active:scale-95"
+          >
+            About us
+            <span class="text-on-saffron/70" aria-hidden="true">→</span>
           </a>
-          <div class="p-5">
-            <p class="text-[12px] font-semibold tracking-[0.2em] text-maroon uppercase">Popular picks</p>
-            <ul class="mt-3 flex flex-wrap gap-2">
+        </div>
+      </div>
+
+      <div data-reveal="up" style="--reveal-delay: 120ms">
+        <Image
+          src={heritageTourOfIndia}
+          alt="Travellers exploring a heritage site with a local guide"
+          widths={[320, 480, 640]}
+          sizes="(min-width: 1024px) 22rem, 90vw"
+          class="mx-auto aspect-[4/5] w-full max-w-sm rounded-3xl object-cover shadow-xl lg:max-w-none"
+        />
+      </div>
+    </div>
+  </section>
+
+  {/* Where we take you */}
+  <section id="destinations" class="mx-auto max-w-6xl scroll-mt-12 px-4 py-14 sm:px-6 sm:py-20">
+    <div class="mx-auto max-w-2xl text-center" data-reveal="up">
+      <h2 class="font-brand text-3xl text-earth sm:text-4xl">Pick a corner of the world</h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm text-ink-muted">
+        Across India and around the world — every trip planned to your dates and your pace.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 lg:grid-cols-2">
+      {DESTINATION_CARDS.map((card, i) => (
+        <div class="group relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lg sm:aspect-[16/10]" data-reveal="up" style={`--reveal-delay: ${i * 120}ms`}>
+          <Image
+            src={card.photo}
+            alt={card.photoAlt}
+            widths={[480, 800, 1100]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-x-0 bottom-0 h-2/3 backdrop-blur-sm [mask-image:linear-gradient(to_top,black_55%,transparent)]" aria-hidden="true"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-earth-deep/95 via-earth-deep/60 to-earth-deep/15"></div>
+          <div class="absolute inset-0 flex flex-col justify-end p-6 text-on-dark [text-shadow:0_1px_6px_rgb(0_0_0_/_0.55)] sm:p-8">
+            <a href={card.href} class="block">
+              <p class="text-[12px] font-semibold tracking-[0.2em] text-on-dark-muted uppercase">{card.eyebrow}</p>
+              <p class="font-brand mt-1 text-2xl sm:text-4xl">
+                {card.title}
+                <span class="ml-2 inline-block text-temple-gold transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+              </p>
+            </a>
+            <ul class="mt-5 flex flex-wrap gap-2">
               {card.picks.map((p) => (
                 <li>
                   <a
                     href={p.href}
-                    class="inline-flex items-center gap-2 rounded-full border border-line bg-page px-3 py-1.5 text-xs text-ink transition-colors hover:border-temple-gold hover:text-saffron-deep"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-earth-deep/50 px-3 py-1.5 text-xs font-medium text-on-dark backdrop-blur-sm transition-colors hover:bg-earth-deep/70"
                   >
                     <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-temple-gold"></span>
                     {p.label}
@@ -197,7 +259,7 @@ const secondaryButton =
                 </li>
               ))}
               <li>
-                <a href={card.href} class="inline-flex items-center px-2 py-1.5 text-xs font-semibold text-saffron-deep hover:underline">
+                <a href={card.href} class="inline-flex items-center px-2 py-1.5 text-xs font-semibold text-temple-gold hover:underline">
                   See all →
                 </a>
               </li>
@@ -208,11 +270,58 @@ const secondaryButton =
     </div>
   </section>
 
+  {/* Popular destinations gallery */}
+  <section class="px-4 py-14 sm:px-6 sm:py-20">
+    <div class="mx-auto max-w-6xl">
+      <div class="mx-auto max-w-2xl text-center" data-reveal="up">
+        <p class="text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">Loved by our travellers</p>
+        <h2 class="font-brand mt-3 text-3xl text-earth sm:text-4xl">Popular destinations</h2>
+        <p class="mx-auto mt-3 max-w-xl text-sm text-ink-muted">
+          A glimpse of the places we plan most — from Himalayan valleys to island escapes.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        {FEATURED.map((place, i) => (
+          <a
+            href={place.href}
+            class="group relative aspect-[3/4] overflow-hidden rounded-2xl shadow-lg"
+            data-reveal="up"
+            style={`--reveal-delay: ${(i % 4) * 90}ms`}
+          >
+            <Image
+              src={place.photo}
+              alt={place.photoAlt}
+              widths={[320, 480, 640]}
+              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-earth-deep/90 via-earth-deep/25 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-4 text-on-dark [text-shadow:0_1px_6px_rgb(0_0_0_/_0.55)] sm:p-5">
+              <p class="text-[10px] font-semibold tracking-[0.18em] text-temple-gold uppercase">{place.tag}</p>
+              <p class="font-brand mt-0.5 text-lg leading-tight sm:text-xl">
+                {place.label}
+                <span class="ml-1 inline-block text-temple-gold opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100" aria-hidden="true">→</span>
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-9 flex flex-wrap justify-center gap-3" data-reveal="up">
+        <a href="/tours/domestic" class={primaryButton}>Explore India</a>
+        <a href="/tours/international" class="inline-flex items-center justify-center gap-2 rounded-full border border-earth/25 bg-card px-6 py-3 text-xs font-semibold text-earth transition-all duration-200 hover:scale-105 hover:border-earth/40 active:scale-95">
+          Explore the world
+        </a>
+      </div>
+    </div>
+  </section>
+
   {/* Why it's custom */}
   <section id="customised" class="relative scroll-mt-12 overflow-hidden bg-sand px-4 py-14 sm:px-6 sm:py-20">
     <RouteWatermark />
     <div class="relative mx-auto max-w-2xl text-center" data-reveal="up">
-      <img src={SITE.logo} alt="" width="56" height="56" class="mx-auto h-14 w-14" loading="lazy" />
+      <img src={SITE.logo} alt="" width="96" height="96" class="mx-auto h-20 w-20 sm:h-24 sm:w-24" loading="lazy" />
       <h2 class="font-brand mt-4 text-3xl leading-tight text-earth sm:text-4xl">
         Every traveller is different — your journey should be too.
       </h2>
@@ -246,6 +355,9 @@ const secondaryButton =
     >
     </div>
     <div class="absolute inset-0 bg-page/55"></div>
+    <div class="relative mx-auto mb-10 max-w-5xl px-4 text-center sm:mb-12 sm:px-10">
+      <h2 class="font-brand text-3xl text-earth sm:text-4xl" data-reveal="up">Why choose Charrish Travels?</h2>
+    </div>
     <div class="relative mx-auto grid max-w-5xl grid-cols-2 gap-x-6 gap-y-8 px-4 sm:flex sm:flex-wrap sm:justify-between sm:gap-x-8 sm:px-10">
       {STATS.map((stat, i) => (
         <div class="group text-center" data-reveal="zoom" style={`--reveal-delay: ${i * 110}ms`}>

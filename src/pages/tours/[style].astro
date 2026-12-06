@@ -1,0 +1,304 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import CustomiseNote from '../../components/CustomiseNote.astro';
+import ContactButtons from '../../components/ContactButtons.astro';
+import { SITE } from '../../consts';
+import { regionBySlug, regionHref } from '../../data/india';
+import { countries, countryHref } from '../../data/world';
+import { STYLE_PAGES, ICONS, type StylePage, type Highlight } from '../../data/tour-styles';
+
+export function getStaticPaths() {
+  return STYLE_PAGES.map((s) => ({ params: { style: s.slug }, props: { data: s } }));
+}
+
+const { data } = Astro.props as { data: StylePage };
+
+const buildHighlight = (h: Highlight) => {
+  if (h.kind === 'region') {
+    const r = regionBySlug(h.slug);
+    if (!r) throw new Error(`Highlight region "${h.slug}" not found`);
+    return { label: h.label ?? r.name, href: regionHref(h.slug), photo: r.photo, photoAlt: r.photoAlt };
+  }
+  const c = countries.find((c) => c.slug === h.slug);
+  if (!c) throw new Error(`Highlight country "${h.slug}" not found`);
+  return { label: h.label ?? c.name, href: countryHref(h.slug), photo: c.photo, photoAlt: c.photoAlt };
+};
+const highlights = data.highlights.map(buildHighlight);
+
+const title = data.h1;
+const description = data.intro;
+const ogImage = (await getImage({ src: data.heroImg, width: 1200, format: 'jpg' })).src;
+---
+
+<Layout title={title} description={description} image={ogImage} whatsappMessage={data.waMessage}>
+  {/* Hero */}
+  <section class="relative isolate overflow-hidden py-20 sm:py-24 lg:py-28">
+    <Image src={data.heroImg} alt={data.heroAlt} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-earth-deep/90 via-earth-deep/70 to-earth-deep/30"></div>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6" data-reveal="up">
+      <p class="text-[12px] font-semibold tracking-[0.2em] text-temple-gold uppercase">{data.eyebrow}</p>
+      <h1 class="font-brand mt-3 max-w-4xl text-4xl leading-tight text-balance text-on-dark sm:text-6xl">
+        {data.h1}
+      </h1>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-on-dark-muted sm:text-base">
+        {data.intro}
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a
+          href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(data.waMessage)}`}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-2 rounded-full bg-saffron px-6 py-3 text-xs font-semibold text-on-saffron shadow-lg transition-all duration-200 hover:scale-105 hover:bg-saffron-deep active:scale-95"
+        >
+          Plan this trip
+          <span class="text-on-saffron/70" aria-hidden="true">→</span>
+        </a>
+        <a
+          href={data.secondaryHref}
+          class="inline-flex items-center gap-2 rounded-full border border-on-dark/40 bg-earth-deep/30 px-6 py-3 text-xs font-semibold text-on-dark backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:bg-earth-deep/50 active:scale-95"
+        >
+          {data.secondaryLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* Numbered process timeline with a side image */}
+  {data.process && (
+    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+      <h2 class="font-brand text-3xl leading-tight text-earth sm:text-4xl" data-reveal="up">{data.process.heading}</h2>
+      <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
+        <ol class="relative border-l border-line pl-10 sm:pl-14">
+          {data.process.steps.map((step) => (
+            <li class="relative pb-11 last:pb-0" data-reveal="up">
+              <span class="font-brand absolute top-0 -left-[3.3rem] flex h-9 w-9 items-center justify-center rounded-full border border-temple-gold/70 bg-card text-sm text-temple-gold sm:-left-[4.4rem] sm:h-11 sm:w-11 sm:text-base">
+                {step.n}
+              </span>
+              <h3 class="font-brand text-xl leading-snug text-earth sm:text-2xl">{step.title}</h3>
+              <p class="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-ink-muted sm:text-base">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+        <aside class="lg:sticky lg:top-24 lg:self-start" data-reveal="up" style="--reveal-delay: 120ms">
+          <Image
+            src={data.process.image}
+            alt={data.process.imageAlt}
+            widths={[400, 640, 768]}
+            sizes="(min-width: 1024px) 24rem, 90vw"
+            class="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"
+          />
+        </aside>
+      </div>
+    </section>
+  )}
+
+  {/* Editorial feature bands — alternating image side */}
+  {data.features?.map((feature, i) => (
+    <section class={i % 2 === 0 ? 'bg-sand px-4 py-14 sm:px-6 sm:py-20' : 'px-4 py-14 sm:px-6 sm:py-20'}>
+      <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div class={i % 2 === 1 ? 'lg:order-2' : ''} data-reveal="up">
+          <Image
+            src={feature.image}
+            alt={feature.imageAlt}
+            widths={[480, 800, 1000]}
+            sizes="(min-width: 1024px) 50vw, 90vw"
+            class="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"
+          />
+        </div>
+        <div class={i % 2 === 1 ? 'lg:order-1' : ''} data-reveal="up" style="--reveal-delay: 120ms">
+          <p class="text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">{feature.eyebrow}</p>
+          <h2 class="font-brand mt-3 text-3xl leading-tight text-earth sm:text-4xl">{feature.title}</h2>
+          <p class="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink-muted sm:text-base">{feature.blurb}</p>
+          <ul class="mt-5 space-y-2">
+            {feature.bullets.map((b) => (
+              <li class="flex items-start gap-2.5 text-sm text-earth">
+                <svg viewBox="0 0 20 20" class="mt-0.5 h-4 w-4 shrink-0 text-temple-gold" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0z" clip-rule="evenodd" /></svg>
+                {b}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  {/* What we handle */}
+  {data.handle && (
+    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+      <h2 class="font-brand text-3xl leading-tight text-earth sm:text-4xl" data-reveal="up">{data.handleHeading}</h2>
+      <div class="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {data.handle.map((item, i) => (
+        <div
+          class="rounded-2xl border border-line bg-card p-6 shadow-sm transition-shadow duration-200 hover:shadow-lg"
+          data-reveal="up"
+          style={`--reveal-delay: ${(i % 3) * 90}ms`}
+        >
+          <div class="flex h-12 w-12 items-center justify-center rounded-full border border-temple-gold/50 bg-sand text-temple-gold">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" set:html={ICONS[item.icon]} />
+          </div>
+          <h3 class="font-brand mt-4 text-lg text-earth">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+        </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {/* The 12 Jyotirlingas (pilgrimage page only) */}
+  {data.jyotirlingas && (
+    <section class="bg-sand px-4 py-14 sm:px-6 sm:py-20">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center lg:gap-14">
+          <div class="max-w-2xl" data-reveal="up">
+            <p class="flex items-center gap-2 text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-temple-gold" set:html={ICONS.temple} />
+              Dwadasha Jyotirlinga
+            </p>
+            <h2 class="font-brand mt-3 text-3xl leading-tight text-earth sm:text-4xl">{data.jyotirlingas.heading}</h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">{data.jyotirlingas.blurb}</p>
+          </div>
+          <div data-reveal="up" style="--reveal-delay: 120ms">
+            <Image
+              src={data.jyotirlingas.image}
+              alt={data.jyotirlingas.imageAlt}
+              widths={[400, 640, 768]}
+              sizes="(min-width: 1024px) 24rem, 90vw"
+              class="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl lg:aspect-[4/5]"
+            />
+          </div>
+        </div>
+
+        <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {data.jyotirlingas.items.map((j, i) => (
+            <li
+              class="flex items-start gap-3 rounded-2xl border border-line bg-card p-4 shadow-sm"
+              data-reveal="up"
+              style={`--reveal-delay: ${(i % 3) * 80}ms`}
+            >
+              <span class="font-brand flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-temple-gold/50 bg-sand text-sm text-temple-gold">
+                {i + 1}
+              </span>
+              <span>
+                <span class="font-brand block text-base leading-snug text-earth">{j.name}</span>
+                <span class="mt-0.5 block text-xs text-ink-muted">{j.place}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  {/* River Pushkaralu (pilgrimage page only) */}
+  {data.pushkaram && (
+    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+      <div class="max-w-3xl" data-reveal="up">
+        <p class="flex items-center gap-2 text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-temple-gold" set:html={ICONS.droplet} />
+          Sacred river festivals
+        </p>
+        <h2 class="font-brand mt-3 text-3xl leading-tight text-earth sm:text-4xl">{data.pushkaram.heading}</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">{data.pushkaram.blurb}</p>
+      </div>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+        <div data-reveal="up">
+          <h3 class="text-[12px] font-semibold tracking-[0.18em] text-maroon uppercase">The twelve rivers & their year</h3>
+          <ul class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {data.pushkaram.rivers.map((r) => (
+              <li class="flex items-center justify-between gap-2 rounded-xl border border-line bg-card px-3 py-2 text-xs sm:text-sm">
+                <span class="font-semibold text-earth">{r.name}</span>
+                <span class="text-ink-muted">{r.sign}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-3 text-xs text-ink-muted">Each river's Pushkaram comes once in twelve years, when Jupiter enters the sign shown.</p>
+        </div>
+
+        <aside class="lg:sticky lg:top-24 lg:self-start" data-reveal="up" style="--reveal-delay: 120ms">
+          <Image
+            src={data.pushkaram.image}
+            alt={data.pushkaram.imageAlt}
+            widths={[400, 640, 768]}
+            sizes="(min-width: 1024px) 20rem, 90vw"
+            class="aspect-[4/3] w-full rounded-2xl object-cover shadow-lg"
+          />
+          <div class="mt-4 rounded-2xl border border-temple-gold/40 bg-sand p-5 text-sm leading-relaxed text-ink-muted">
+            <p>{data.pushkaram.note}</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  )}
+
+  {/* Highlights gallery */}
+  <section class="bg-sand px-4 py-14 sm:px-6 sm:py-20">
+    <div class="mx-auto max-w-7xl">
+      <div class="max-w-2xl" data-reveal="up">
+        <h2 class="font-brand text-3xl leading-tight text-earth sm:text-4xl">{data.highlightsHeading}</h2>
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">{data.highlightsBlurb}</p>
+      </div>
+
+      <div class="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        {highlights.map((place, i) => (
+          <a
+            href={place.href}
+            class="group relative aspect-[3/4] overflow-hidden rounded-2xl shadow-lg"
+            data-reveal="up"
+            style={`--reveal-delay: ${(i % 6) * 70}ms`}
+          >
+            <Image
+              src={place.photo}
+              alt={place.photoAlt}
+              widths={[240, 400, 560]}
+              sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-earth-deep/90 via-earth-deep/20 to-transparent"></div>
+            <p class="absolute inset-x-0 bottom-0 p-3 font-brand text-sm leading-tight text-on-dark [text-shadow:0_1px_6px_rgb(0_0_0_/_0.55)] sm:text-base">
+              {place.label}
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Who it's for + customise note */}
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+    <div class="grid gap-10 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-16">
+      <div data-reveal="up">
+        <h2 class="font-brand text-3xl leading-tight text-earth sm:text-4xl">{data.audienceHeading}</h2>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          {data.audience.map((a) => (
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-xs font-medium text-earth sm:text-sm">
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-temple-gold"></span>
+              {a}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div data-reveal="up" style="--reveal-delay: 120ms">
+        <CustomiseNote text={data.customiseText} />
+      </div>
+    </div>
+  </section>
+
+  {/* Contact band */}
+  <section class="bg-earth py-12 sm:py-16">
+    <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+      <div class="text-on-dark" data-reveal="up">
+        <h2 class="font-brand text-3xl sm:text-4xl">Ready when you are</h2>
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-on-dark-muted">
+          Tell us the month, who's travelling and what you have in mind — we'll shape the itinerary around you.
+        </p>
+        <ul class="mt-5 space-y-1.5 text-sm text-on-dark-muted">
+          {data.ticks.map((t) => <li>✓ {t}</li>)}
+        </ul>
+      </div>
+      <ContactButtons tone="dark" message={data.waMessage} />
+    </div>
+  </section>
+</Layout>

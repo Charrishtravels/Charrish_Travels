@@ -38,6 +38,9 @@ const { slides } = Astro.props;
   <div class="absolute inset-0 bg-gradient-to-b from-earth-deep/75 via-earth-deep/55 to-earth-deep/85"></div>
   {/* A soft extra scrim right behind the text block for guaranteed contrast. */}
   <div class="absolute inset-x-0 top-1/2 h-[70%] -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgb(46_27_16_/_0.45)_0%,transparent_70%)]"></div>
+  {/* A soft white glow halo behind the logo and text, lifting them off busy slides.
+      The content keeps its dark text-shadow, so the white letters stay outlined. */}
+  <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[46rem] max-w-[94vw] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgb(255_255_255_/_0.5)_0%,rgb(255_255_255_/_0.26)_45%,transparent_74%)] blur-3xl"></div>
 
   <div class="relative z-10 flex h-full w-full flex-col items-center justify-center px-4 text-center text-on-dark [text-shadow:0_1px_2px_rgb(0_0_0_/_0.7),0_2px_16px_rgb(0_0_0_/_0.55)]">
     <div class="flex w-full max-w-2xl flex-col items-center">

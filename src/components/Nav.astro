@@ -16,10 +16,16 @@ const NAV_LINKS = [
     // No page of its own: clicking Tours opens the menu of tour types.
     href: '/tours',
     label: 'Tours',
-    children: TOUR_CATEGORIES.map((c) => ({
-      href: `/tours/${c.slug}`,
-      label: c.label,
-    })),
+    children: [
+      ...TOUR_CATEGORIES.map((c) => ({
+        href: `/tours/${c.slug}`,
+        label: c.label,
+      })),
+      { href: '/tours/group-tours', label: 'Group Tours' },
+      { href: '/tours/family-holidays', label: 'Honeymoon' },
+      { href: '/tours/custom-tours', label: 'Custom Tours' },
+      { href: '/tours/pilgrimage-tours', label: 'Pilgrimage & Temples' },
+    ],
   },
   { href: '/testimonials', label: 'Reviews' },
 ];

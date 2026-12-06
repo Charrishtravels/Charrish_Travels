@@ -15,6 +15,15 @@ import maldives from '../assets/hero/maldives.jpg';
 import himalayanSnowPass from '../assets/hero/himalayan-snow-pass.jpg';
 import rockCutTempleHall from '../assets/hero/rock-cut-temple-hall.jpg';
 import heritageTourOfIndia from '../assets/heritage-tour-of-india.jpg';
+// Group-tour photo from Pexels (Pexels License — free for commercial use, no
+// attribution required). Source: https://www.pexels.com/photo/11724800/
+import groupTourFriends from '../assets/hero/group-tour-friends.jpg';
+// Temple-tour photo by Vivek_vg on Unsplash (Unsplash License — free for commercial
+// use, no attribution required). Source: https://unsplash.com/photos/photo-1715876722520-02ccc9248dab
+import templeTourMandir from '../assets/hero/temple-tour-mandir.jpg';
+// Honeymoon photo by Asad Photo Maldives on Unsplash (Unsplash License — free for
+// commercial use, no attribution required).
+import honeymoonCouple from '../assets/hero/honeymoon-couple.jpg';
 
 // 8-point compass star matching the logo's star mark.
 const STAR_PATH =
@@ -66,6 +75,90 @@ const PROCESS = [
     n: '05',
     title: 'We stay reachable',
     body: 'One point of contact from the first message to your return, so a change of plan on the road is a phone call, not a problem.',
+  },
+];
+
+// What we believe in — the principles behind every itinerary.
+const VALUES = [
+  {
+    title: 'Honest guidance',
+    body: 'Clear information and genuine recommendations, so you always know what you are choosing and why.',
+    icon: '<path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z" /><path d="M9 11.5l2 2 4-4.2" />',
+  },
+  {
+    title: 'Planned around you',
+    body: 'Every trip is built for who is travelling — your pace, your interests and your budget.',
+    icon: '<circle cx="12" cy="12" r="9" /><path d="M15.6 8.4l-2.2 5-5 2.2 2.2-5 5-2.2z" />',
+  },
+  {
+    title: 'Comfort at every step',
+    body: 'Handpicked stays and smooth transfers, so the journey feels as good as the destination.',
+    icon: '<path d="M3 18v-5.5A2.5 2.5 0 0 1 5.5 10H19a2 2 0 0 1 2 2v6" /><path d="M3 15h18" /><path d="M7 10V8.5A1.5 1.5 0 0 1 8.5 7h4A1.5 1.5 0 0 1 14 8.5V10" />',
+  },
+  {
+    title: 'Always reachable',
+    body: 'One point of contact before, during and after — a change of plan is a phone call, not a problem.',
+    icon: '<path d="M21 14a2 2 0 0 1-2 2H8l-4 3V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z" />',
+  },
+];
+
+// Ways to travel with us — each links to the right page or a tailored enquiry.
+const STYLES = [
+  {
+    title: 'Group tours',
+    body: 'Travel together and stay together — popular routes planned for groups, logistics handled end to end.',
+    img: groupTourFriends,
+    alt: 'A group of friends with backpacks looking out over a mountain valley',
+    href: '/tours/group-tours',
+    cta: 'Explore',
+  },
+  {
+    title: 'Honeymoon',
+    body: 'Flexible itineraries for honeymooners, couples and families — paced around how you like to travel.',
+    img: honeymoonCouple,
+    alt: 'A couple embracing at sunset by an overwater resort',
+    href: '/tours/family-holidays',
+    cta: 'Explore',
+  },
+  {
+    title: 'Fully custom trips',
+    body: 'A personalised itinerary shaped around your interests, your dates and your budget — from a blank page.',
+    img: hawaMahalJaipur,
+    alt: 'Hawa Mahal, Jaipur',
+    href: '/tours/custom-tours',
+    cta: 'Explore',
+  },
+  {
+    title: 'Pilgrimage & temple tours',
+    body: 'Spiritual journeys with darshan assistance, comfortable stays and travel timed around the temples.',
+    img: templeTourMandir,
+    alt: 'Intricately carved temple spires glowing at sunset',
+    href: '/tours/pilgrimage-tours',
+    cta: 'Explore',
+  },
+];
+
+// Why travellers choose us — the difference they feel, not the numbers.
+const WHY = [
+  {
+    title: 'Customisation is the service',
+    body: 'Not a feature bolted on. Every itinerary is built from scratch, around you.',
+    icon: '<path d="M3 21v-4L16 4l4 4L7 21H3z" /><path d="M13.5 6.5l4 4" />',
+  },
+  {
+    title: 'One point of contact',
+    body: 'The same person plans your trip and stays reachable right through it.',
+    icon: '<circle cx="12" cy="8" r="3.5" /><path d="M5.5 20a6.5 6.5 0 0 1 13 0" />',
+  },
+  {
+    title: 'Everything handled',
+    body: 'Stays, transfers, guides, visas and darshan — booked and confirmed before you go.',
+    icon: '<path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" /><path d="M8.5 11.5l3 3 7-7" />',
+  },
+  {
+    title: 'Honest, local know-how',
+    body: 'Real distances, honest travel times and places chosen for where you need to be.',
+    icon: '<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" />',
   },
 ];
 
@@ -204,6 +297,48 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
     </div>
   </section>
 
+  {/* Temple tours — a speciality, highlighted right below "What we do" */}
+  <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-20">
+    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div data-reveal="up">
+        <Image
+          src={rockCutTempleHall}
+          alt="Pilgrims in the carved, pillared hall of an ancient rock-cut temple"
+          widths={[480, 800, 1000]}
+          sizes="(min-width: 1024px) 50vw, 90vw"
+          class="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"
+        />
+      </div>
+      <div data-reveal="up" style="--reveal-delay: 120ms">
+        <p class="flex items-center gap-2 text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">
+          <svg viewBox="0 0 20 20" class="h-3.5 w-3.5 text-temple-gold" aria-hidden="true"><path d={STAR_PATH} fill="currentColor" /></svg>
+          A speciality of ours
+        </p>
+        <h2 class="font-brand mt-3 text-3xl leading-tight text-earth sm:text-4xl">Temple &amp; pilgrimage tours</h2>
+        <p class="mt-4 max-w-[54ch] text-sm leading-relaxed text-ink-muted sm:text-base">
+          From the Char Dham and the twelve Jyotirlingas to South India's great temple towns and the river
+          Pushkaralu, we plan yatras with darshan assistance, pure-veg and Jain meals, and comfort for elders
+          at every step.
+        </p>
+        <ul class="mt-5 space-y-2">
+          {['Darshan & temple-timing help', 'Pure-veg / Jain meals throughout', 'Shorter walks and care for elders'].map((b) => (
+            <li class="flex items-start gap-2.5 text-sm text-earth">
+              <svg viewBox="0 0 20 20" class="mt-0.5 h-4 w-4 shrink-0 text-temple-gold" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0z" clip-rule="evenodd" /></svg>
+              {b}
+            </li>
+          ))}
+        </ul>
+        <a
+          href="/tours/pilgrimage-tours"
+          class="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-saffron px-6 py-3 text-xs font-semibold text-on-saffron transition-all duration-200 hover:scale-105 hover:bg-saffron-deep active:scale-95"
+        >
+          Explore temple tours
+          <span class="text-on-saffron/70" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   {/* Customisation is the core of what we do, so it gets its own band. The steps
       are the main column; the story sits in a sticky side column beside them. */}
   <section class="relative overflow-hidden bg-sand px-4 py-16 text-earth sm:px-6 lg:py-24">
@@ -241,6 +376,105 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
             </p>
           </div>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  {/* What we believe in */}
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-2xl text-center" data-reveal="up">
+      <p class="text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">What we believe in</p>
+      <h2 class="font-brand mt-3 text-3xl leading-tight text-earth sm:text-4xl">Our values shape every journey</h2>
+      <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
+        The same handful of principles guide every trip we plan, whoever is travelling and wherever they're headed.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {VALUES.map((v, i) => (
+        <div
+          class="rounded-2xl border border-line bg-card p-6 shadow-sm transition-shadow duration-200 hover:shadow-lg"
+          data-reveal="up"
+          style={`--reveal-delay: ${i * 90}ms`}
+        >
+          <div class="flex h-12 w-12 items-center justify-center rounded-full border border-temple-gold/50 bg-sand text-temple-gold">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" set:html={v.icon} />
+          </div>
+          <h3 class="font-brand mt-4 text-lg text-earth">{v.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{v.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* Ways to travel with us */}
+  <section class="bg-sand px-4 py-16 sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-7xl">
+      <div class="max-w-2xl" data-reveal="up">
+        <p class="text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">Ways to travel with us</p>
+        <h2 class="font-brand mt-3 text-3xl leading-tight text-earth sm:text-4xl">However you like to travel</h2>
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
+          Groups, families, honeymooners, pilgrims or a trip built entirely from scratch — we plan them all the same careful way.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {STYLES.map((style, i) => {
+          const external = style.href.startsWith('http');
+          return (
+            <a
+              href={style.href}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener' : undefined}
+              class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-sm transition-shadow duration-200 hover:shadow-xl"
+              data-reveal="up"
+              style={`--reveal-delay: ${i * 90}ms`}
+            >
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <Image
+                  src={style.img}
+                  alt={style.alt}
+                  widths={[320, 480, 640]}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+              </div>
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="font-brand text-lg leading-snug text-earth">{style.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted">{style.body}</p>
+                <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-saffron-deep">
+                  {style.cta}
+                  <span class="text-temple-gold transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  {/* Why travellers choose us */}
+  <section class="bg-earth px-4 py-16 text-on-dark sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-7xl">
+      <div class="max-w-2xl" data-reveal="up">
+        <p class="flex items-center gap-2 text-[12px] font-semibold tracking-[0.2em] text-temple-gold uppercase">
+          <svg viewBox="0 0 20 20" class="h-3.5 w-3.5" aria-hidden="true"><path d={STAR_PATH} fill="currentColor" /></svg>
+          Why travellers choose us
+        </p>
+        <h2 class="font-brand mt-3 text-3xl leading-tight sm:text-4xl">Reasons people come back</h2>
+      </div>
+
+      <div class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {WHY.map((item, i) => (
+          <div data-reveal="up" style={`--reveal-delay: ${i * 90}ms`}>
+            <div class="flex h-12 w-12 items-center justify-center rounded-full border border-temple-gold/50 bg-earth-deep/60 text-temple-gold">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" set:html={item.icon} />
+            </div>
+            <h3 class="font-brand mt-4 text-lg leading-snug">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-on-dark-muted">{item.body}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
