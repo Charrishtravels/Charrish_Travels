@@ -10,15 +10,11 @@ import templeGopuram from '../assets/hero/temple-gopuram.jpg';
 // free for commercial use, no attribution required).
 import honeymoonCouple from '../assets/hero/honeymoon-couple.jpg';
 import swissAlpineVillage from '../assets/hero/swiss-alpine-village.jpg';
-import hawaMahalJaipur from '../assets/hero/hawa-mahal-jaipur.jpg';
 import rockCutTempleHall from '../assets/hero/rock-cut-temple-hall.jpg';
 import gangaAarti from '../assets/heritage-tour-of-india.jpg';
 // Family feature photo from Pexels (Pexels License — free for commercial use, no
 // attribution required). Source: https://www.pexels.com/photo/12932347/
 import familyWithKids from '../assets/hero/family-with-kids.jpg';
-// Trip-planning photo from Pexels (Pexels License — free for commercial use, no
-// attribution required). Source: https://www.pexels.com/photo/6108074/
-import tripPlanningMap from '../assets/hero/trip-planning-map.jpg';
 
 // Line-icon inner markup, drawn in a 24×24 viewBox with the site's stroke style.
 export const ICONS: Record<string, string> = {
@@ -182,44 +178,6 @@ export const STYLE_PAGES: StylePage[] = [
         imageAlt: 'Parents and their child on a sunny mountain-village holiday',
       },
     ],
-  },
-  {
-    slug: 'custom-tours',
-    eyebrow: 'Built from scratch',
-    h1: 'Fully custom trips, designed around you',
-    intro:
-      "Customisation isn't a feature we add on — it's our main service. Instead of fitting you into a fixed package, we build the itinerary around how you want to travel, from a blank page.",
-    heroImg: hawaMahalJaipur,
-    heroAlt: 'Hawa Mahal, Jaipur',
-    waMessage: "Hi Charrish Travels, I'd like a fully custom itinerary.",
-    secondaryHref: '/tours/domestic',
-    secondaryLabel: 'Browse destinations',
-    process: {
-      heading: 'Every itinerary starts as an empty page',
-      image: tripPlanningMap,
-      imageAlt: 'Planning a route over a large map with a notebook, camera and coffee',
-      steps: [
-        { n: '01', title: 'We listen first', body: 'Who is travelling, what the trip is for, the pace that suits you, the budget you have in mind, and the things you would rather not do.' },
-        { n: '02', title: 'We draft a route', body: 'A first itinerary with real distances, honest travel times and stays chosen for where you actually need to be each night.' },
-        { n: '03', title: 'We reshape it with you', body: 'Cut what does not excite you. We swap, re-pace and rebalance until the plan reads like your trip rather than ours.' },
-        { n: '04', title: 'We arrange everything', body: 'Vehicles, hotels, guides, visas, darshan assistance and the logistics between them — booked and confirmed before you leave.' },
-        { n: '05', title: 'We stay reachable', body: 'One point of contact from the first message to your return, so a change of plan on the road is a phone call, not a problem.' },
-      ],
-    },
-    highlightsHeading: 'Go anywhere',
-    highlightsBlurb: 'India or abroad, one place or several — a custom trip can start anywhere on the map.',
-    highlights: [
-      { kind: 'region', slug: 'kerala' },
-      { kind: 'region', slug: 'rajasthan' },
-      { kind: 'country', slug: 'switzerland' },
-      { kind: 'country', slug: 'uae', label: 'Dubai' },
-      { kind: 'country', slug: 'thailand' },
-      { kind: 'country', slug: 'maldives' },
-    ],
-    audienceHeading: 'Who it is for',
-    audience: ['Anyone, really', 'Special occasions', 'Multi-country trips', 'Slow travel', 'Bucket-list journeys', 'Business + leisure'],
-    ticks: ['No fixed packages — ever', 'Every detail shaped to you', 'Change anything, anytime'],
-    customiseText: "This is the whole idea: nothing is fixed. Tell us what you'd change and we'll rebuild the trip around you.",
   },
   {
     slug: 'pilgrimage-tours',

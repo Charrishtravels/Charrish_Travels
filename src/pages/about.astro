@@ -121,14 +121,6 @@ const STYLES = [
     cta: 'Explore',
   },
   {
-    title: 'Fully custom trips',
-    body: 'A personalised itinerary shaped around your interests, your dates and your budget — from a blank page.',
-    img: hawaMahalJaipur,
-    alt: 'Hawa Mahal, Jaipur',
-    href: '/tours/custom-tours',
-    cta: 'Explore',
-  },
-  {
     title: 'Pilgrimage & temple tours',
     body: 'Spiritual journeys with darshan assistance, comfortable stays and travel timed around the temples.',
     img: templeTourMandir,
@@ -217,7 +209,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
     <div class="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-page to-transparent"></div>
 
     {/* Arched doorway, nodding to temple and palace gateways. */}
-    <div class="px-4 pt-14 pb-20 sm:px-6 sm:pt-20 sm:pb-24">
+    <div class="px-4 pt-10 pb-14 sm:px-6 sm:pt-20 sm:pb-24">
       <div class="relative mx-auto w-full max-w-sm sm:max-w-md" data-reveal="zoom">
         <div class="absolute -inset-3 rounded-t-full border-2 border-b-0 border-temple-gold sm:-inset-4"></div>
         {/* Threshold: joins the outline's two legs and runs past them on wider
@@ -235,7 +227,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-20">
     {/* Heading + copy share one column; a smaller image sits beside them. The
         copy column is a flexible track and the image a fixed 20rem, so the
         "What we do" strip below (same grid template) lines up under the copy
@@ -275,7 +267,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
           alt="Travellers exploring a heritage site with a local guide"
           widths={[320, 480, 640]}
           sizes="(min-width: 1024px) 20rem, 90vw"
-          class="mx-auto aspect-[4/5] w-full max-w-sm rounded-3xl object-cover shadow-xl lg:max-w-none"
+          class="mx-auto aspect-[4/5] w-full max-w-xs rounded-3xl object-cover shadow-xl sm:max-w-sm lg:max-w-none"
         />
       </div>
     </div>
@@ -285,7 +277,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
     <div class="mt-12 grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16" data-reveal="up">
       <div>
         <h2 class="text-[12px] font-semibold tracking-[0.2em] text-maroon uppercase">What we do</h2>
-        <ul class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-3">
           {SERVICES.map((service) => (
             <li class="flex items-center gap-2.5 rounded-xl border border-line bg-card px-4 py-3 text-xs font-medium text-earth sm:text-sm">
               <svg viewBox="0 0 20 20" class="h-3.5 w-3.5 shrink-0 text-temple-gold" aria-hidden="true"><path d={STAR_PATH} fill="currentColor" /></svg>
@@ -298,7 +290,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
   </section>
 
   {/* Temple tours — a speciality, highlighted right below "What we do" */}
-  <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-20">
+  <section class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:pb-20">
     <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <div data-reveal="up">
         <Image
@@ -341,7 +333,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
 
   {/* Customisation is the core of what we do, so it gets its own band. The steps
       are the main column; the story sits in a sticky side column beside them. */}
-  <section class="relative overflow-hidden bg-sand px-4 py-16 text-earth sm:px-6 lg:py-24">
+  <section class="relative overflow-hidden bg-sand px-4 py-12 text-earth sm:px-6 lg:py-24">
     <RouteWatermark />
     <div class="relative mx-auto max-w-7xl">
       <div data-reveal="up">
@@ -353,7 +345,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
       <div class="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
         <ol class="relative border-l border-line pl-10 sm:pl-14">
           {PROCESS.map((step) => (
-            <li class="relative pb-11 last:pb-0" data-reveal="up">
+            <li class="relative pb-8 last:pb-0 sm:pb-11" data-reveal="up">
               <span class="font-brand absolute top-0 -left-[3.3rem] flex h-9 w-9 items-center justify-center rounded-full border border-temple-gold/70 bg-card text-sm text-temple-gold sm:-left-[4.4rem] sm:h-11 sm:w-11 sm:text-base">
                 {step.n}
               </span>
@@ -381,7 +373,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
   </section>
 
   {/* What we believe in */}
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-24">
     <div class="mx-auto max-w-2xl text-center" data-reveal="up">
       <p class="text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">What we believe in</p>
       <h2 class="font-brand mt-3 text-3xl leading-tight text-earth sm:text-4xl">Our values shape every journey</h2>
@@ -390,15 +382,15 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
       </p>
     </div>
 
-    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-10 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
       {VALUES.map((v, i) => (
         <div
-          class="rounded-2xl border border-line bg-card p-6 shadow-sm transition-shadow duration-200 hover:shadow-lg"
+          class="rounded-2xl border border-line bg-card p-5 shadow-sm transition-shadow duration-200 hover:shadow-lg sm:p-6"
           data-reveal="up"
           style={`--reveal-delay: ${i * 90}ms`}
         >
-          <div class="flex h-12 w-12 items-center justify-center rounded-full border border-temple-gold/50 bg-sand text-temple-gold">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" set:html={v.icon} />
+          <div class="flex h-11 w-11 items-center justify-center rounded-full border border-temple-gold/50 bg-sand text-temple-gold sm:h-12 sm:w-12">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 sm:h-6 sm:w-6" set:html={v.icon} />
           </div>
           <h3 class="font-brand mt-4 text-lg text-earth">{v.title}</h3>
           <p class="mt-2 text-sm leading-relaxed text-ink-muted">{v.body}</p>
@@ -408,7 +400,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
   </section>
 
   {/* Ways to travel with us */}
-  <section class="bg-sand px-4 py-16 sm:px-6 lg:py-24">
+  <section class="bg-sand px-4 py-12 sm:px-6 lg:py-24">
     <div class="mx-auto max-w-7xl">
       <div class="max-w-2xl" data-reveal="up">
         <p class="text-[12px] font-semibold tracking-[0.2em] text-saffron-deep uppercase">Ways to travel with us</p>
@@ -418,7 +410,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
         </p>
       </div>
 
-      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-10 grid grid-cols-2 gap-4 sm:gap-5 sm:grid-cols-3 lg:grid-cols-3">
         {STYLES.map((style, i) => {
           const external = style.href.startsWith('http');
           return (
@@ -455,7 +447,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
   </section>
 
   {/* Why travellers choose us */}
-  <section class="bg-earth px-4 py-16 text-on-dark sm:px-6 lg:py-24">
+  <section class="bg-earth px-4 py-12 text-on-dark sm:px-6 lg:py-24">
     <div class="mx-auto max-w-7xl">
       <div class="max-w-2xl" data-reveal="up">
         <p class="flex items-center gap-2 text-[12px] font-semibold tracking-[0.2em] text-temple-gold uppercase">
@@ -465,10 +457,10 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
         <h2 class="font-brand mt-3 text-3xl leading-tight sm:text-4xl">Reasons people come back</h2>
       </div>
 
-      <div class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-10 grid grid-cols-2 gap-x-6 gap-y-9 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-4">
         {WHY.map((item, i) => (
           <div data-reveal="up" style={`--reveal-delay: ${i * 90}ms`}>
-            <div class="flex h-12 w-12 items-center justify-center rounded-full border border-temple-gold/50 bg-earth-deep/60 text-temple-gold">
+            <div class="flex h-11 w-11 items-center justify-center rounded-full border border-temple-gold/50 bg-earth-deep/60 text-temple-gold sm:h-12 sm:w-12">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" set:html={item.icon} />
             </div>
             <h3 class="font-brand mt-4 text-lg leading-snug">{item.title}</h3>
@@ -480,7 +472,7 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
   </section>
 
   {/* Visa assistance */}
-  <section id="visa-assistance" class="mx-auto max-w-7xl scroll-mt-20 px-4 pt-16 sm:px-6 lg:pt-24" aria-labelledby="visa-heading">
+  <section id="visa-assistance" class="mx-auto max-w-7xl scroll-mt-20 px-4 pt-12 sm:px-6 lg:pt-24" aria-labelledby="visa-heading">
     <div class="overflow-hidden rounded-3xl border border-line bg-card">
       <div class="grid lg:grid-cols-[1.1fr_1fr]">
         <div class="p-6 sm:p-10" data-reveal="up">
@@ -538,13 +530,13 @@ const COLUMN_VISIBILITY = ['', '', '', 'hidden sm:block', 'hidden lg:block', 'hi
   </section>
 
   {/* Flight ticketing */}
-  <section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:pt-24">
+  <section class="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:pt-24">
     <FlightTicketing />
   </section>
 
   {/* Closing call to action */}
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
-    <div class="relative overflow-hidden rounded-3xl bg-earth px-6 py-12 text-center sm:px-10 sm:py-16" data-reveal="up">
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-24">
+    <div class="relative overflow-hidden rounded-3xl bg-earth px-6 py-12 text-center sm:px-10 sm:py-12" data-reveal="up">
       <svg viewBox="0 0 20 20" class="mx-auto h-7 w-7 text-temple-gold" aria-hidden="true">
         <path d={STAR_PATH} fill="currentColor" />
       </svg>

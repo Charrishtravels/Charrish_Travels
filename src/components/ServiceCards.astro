@@ -57,19 +57,19 @@ const STAR_PATH =
   'M10 0 L10.77 8.15 L14.24 5.76 L11.85 9.23 L20 10 L11.85 10.77 L14.24 14.24 L10.77 11.85 L10 20 L9.23 11.85 L5.76 14.24 L8.15 10.77 L0 10 L8.15 9.23 L5.76 5.76 L9.23 8.15 Z';
 ---
 
-<div class="grid gap-4 sm:grid-cols-2 sm:gap-5">
+<div class="grid grid-cols-2 gap-3 sm:gap-5">
   {SERVICES.map((s, i) => (
     <article
       id={s.id}
-      class="scroll-mt-20 rounded-2xl border border-line bg-card p-5 sm:p-6"
+      class="scroll-mt-20 rounded-2xl border border-line bg-card p-4 sm:p-6"
       data-reveal="up"
       style={`--reveal-delay: ${i * 90}ms`}
     >
-      <div class="flex items-center gap-3">
-        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sand text-temple-gold">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-temple-gold sm:h-10 sm:w-10">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true" set:html={s.icon} />
         </span>
-        <h3 class="font-brand text-xl leading-tight text-earth sm:text-2xl">{s.title}</h3>
+        <h3 class="font-brand text-lg leading-tight text-earth sm:text-2xl">{s.title}</h3>
       </div>
       <p class="mt-3 text-sm text-ink-muted">{s.description}</p>
       <ul class="mt-4 space-y-2 border-t border-line pt-4">
